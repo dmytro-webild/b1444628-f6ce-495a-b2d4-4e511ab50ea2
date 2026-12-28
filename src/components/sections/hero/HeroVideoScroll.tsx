@@ -4,6 +4,7 @@ import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } from "motion/react";
 import WordByWordReveal from "@/components/animation/WordByWordReveal";
+import CursorPhotoTrail, { type CursorPhotoTrailItem } from "@/components/animation/CursorPhotoTrail";
 import AvatarGroup from "@/components/display/AvatarGroup";
 import { localMediaSrc } from "@/components/kit/mediaSrc";
 import { primeVideo } from "@/components/kit/videoPlayback";
@@ -21,6 +22,7 @@ type HeroVideoScrollProps = {
   avatarsSrc?: string[];
   avatarsLabel?: string;
   textAnimation: "slide-up" | "fade-blur" | "fade";
+  trailItems?: CursorPhotoTrailItem[];
 };
 
 const HeroVideoScroll = ({
@@ -34,6 +36,7 @@ const HeroVideoScroll = ({
   avatarsSrc,
   avatarsLabel,
   textAnimation,
+  trailItems,
 }: HeroVideoScrollProps) => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -197,26 +200,35 @@ const HeroVideoScroll = ({
         </motion.div>
 
         <div
-          className="absolute inset-0 bg-black/35"
+          className="absolute inset-0 bg-black/35 pointer-events-none"
           aria-hidden="true"
         />
 
         <div
-          className="absolute z-10 left-0 top-0 w-[150vw] h-[150vw] -translate-x-1/2 -translate-y-1/2 backdrop-blur mask-[radial-gradient(circle,black_20%,transparent_70%)]"
+          className="absolute z-0 left-0 top-0 w-[150vw] h-[150vw] -translate-x-1/2 -translate-y-1/2 backdrop-blur mask-[radial-gradient(circle,black_20%,transparent_70%)] pointer-events-none"
           aria-hidden="true"
         />
 
+        {trailItems && trailItems.length > 0 && (
+          <CursorPhotoTrail
+            items={trailItems}
+            active={!showLoader}
+            listenOnParent
+            className="absolute inset-0 z-10 pointer-events-none"
+          />
+        )}
+
         <motion.div
-          className="relative z-10 w-full max-w-6xl px-6 mx-auto pt-35 will-change-transform"
+          className="relative z-20 w-full max-w-6xl px-6 mx-auto pt-35 will-change-transform"
           style={reduceMotion ? undefined : { y: contentY, opacity: contentOpacity, scale: contentScale }}
         >
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={!showLoader ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col gap-3 w-full md:w-6/10 lg:w-1/2 xl:w-45/100 2xl:w-4/10"
+            className="flex flex-col gap-3 w-full md:w-6/10 lg:w-1/2 xl:w-45/100 2xl:w-4/10 [text-shadow:0_2px_20px_rgb(0_0_0/0.4)]"
           >
-            <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
+            <div className="px-3 py-1 mb-1 text-sm card rounded w-fit [text-shadow:none]">
               <p>{tag}</p>
             </div>
 
@@ -234,7 +246,7 @@ const HeroVideoScroll = ({
               className="text-base md:text-lg 2xl:text-xl text-white leading-snug text-balance"
             />
 
-            <div className="flex flex-wrap gap-3 mt-2 md:mt-3">
+            <div className="flex flex-wrap gap-3 mt-2 md:mt-3 [text-shadow:none]">
               <a href={primaryButton.href} className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-primary bg-primary text-primary-foreground">{primaryButton.text}</a>
               {secondaryButton && (
                 <a href={secondaryButton.href} className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-secondary bg-secondary text-secondary-foreground">{secondaryButton.text}</a>
@@ -253,7 +265,7 @@ const HeroVideoScroll = ({
           <motion.div
             aria-hidden="true"
             style={{ opacity: cueOpacity }}
-            className="relative z-10 mx-auto mb-8 flex flex-col items-center gap-2 text-white/80 pointer-events-none"
+            className="relative z-20 mx-auto mb-8 flex flex-col items-center gap-2 text-white/80 pointer-events-none"
           >
             <span className="font-mono text-[11px] uppercase tracking-[0.2em]">Scroll</span>
             <div className="relative h-8 w-px overflow-hidden bg-white/25">

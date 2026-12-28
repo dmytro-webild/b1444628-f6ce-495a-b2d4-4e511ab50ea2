@@ -5,17 +5,24 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import Media from "@/components/kit/Media";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
+export type CursorPhotoTrailItem =
+  | { imageSrc: string; imageAlt?: string; videoSrc?: never }
+  | { videoSrc: string; imageAlt?: string; imageSrc?: never };
+
 interface CursorPhotoTrailProps {
-  items?: ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never })[];
+  items?: CursorPhotoTrailItem[];
   className?: string;
+  active?: boolean;
+  listenOnParent?: boolean;
 }
 
-const DEFAULT_ITEMS: NonNullable<CursorPhotoTrailProps["items"]> = [
+const DEFAULT_ITEMS: CursorPhotoTrailItem[] = [
   { imageSrc: "https://images.pexels.com/photos/1179863/pexels-photo-1179863.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=2" },
   { imageSrc: "https://images.pexels.com/photos/10499488/pexels-photo-10499488.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=3" },
   { imageSrc: "https://images.pexels.com/photos/10923534/pexels-photo-10923534.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=2" },
@@ -23,21 +30,33 @@ const DEFAULT_ITEMS: NonNullable<CursorPhotoTrailProps["items"]> = [
   { imageSrc: "https://images.pexels.com/photos/12010421/pexels-photo-12010421.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=1" },
 ];
 
-const CursorPhotoTrail = ({ items = DEFAULT_ITEMS, className = "" }: CursorPhotoTrailProps) => {
+const CursorPhotoTrail = ({
+  items = DEFAULT_ITEMS,
+  className = "",
+  active = true,
+  listenOnParent = false,
+}: CursorPhotoTrailProps) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const showRef = useRef<((x: number, y: number, fadeDelay: number) => void) | null>(null);
+  const hasPlayedIntroRef = useRef(false);
 
   useEffect(() => {
     const wrapper = wrapperRef.current;
     if (!wrapper) return;
 
+    const target = (listenOnParent && wrapper.parentElement) || wrapper;
     const images = Array.from(wrapper.querySelectorAll<HTMLElement>('[data-trail="item"]'));
     if (!images.length) return;
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
     let index = 0;
     let fadeTimeout: ReturnType<typeof setTimeout>;
-    let introTween: gsap.core.Tween | undefined;
 
-    const hide = (img: HTMLElement, duration = 0.8) => gsap.to(img, { autoAlpha: 0, scale: 0.2, duration, ease: "expo.out" });
+    const hide = (img: HTMLElement, duration = 0.8) =>
+      gsap.to(img, { autoAlpha: 0, scale: 0.2, duration, ease: "expo.out" });
 
     const show = (x: number, y: number, fadeDelay: number) => {
       if (index >= images.length) hide(images[(index - images.length) % images.length]);
@@ -49,6 +68,8 @@ const CursorPhotoTrail = ({ items = DEFAULT_ITEMS, className = "" }: CursorPhoto
       fadeTimeout = setTimeout(() => images.forEach((image) => hide(image)), fadeDelay);
     };
 
+    showRef.current = show;
+
     const reset = () => {
       clearTimeout(fadeTimeout);
       images.forEach((img) => {
@@ -56,32 +77,6 @@ const CursorPhotoTrail = ({ items = DEFAULT_ITEMS, className = "" }: CursorPhoto
         gsap.set(img, { autoAlpha: 0, scale: 1 });
       });
     };
-
-    const intro = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ? undefined
-      : ScrollTrigger.create({
-          trigger: wrapper,
-          start: "top 25%",
-          once: true,
-          onEnter: () => {
-            const { width, height } = wrapper.getBoundingClientRect();
-            const step = Math.max(width / 12, 60);
-            const path = { t: 0 };
-            let lastX = -Infinity;
-            introTween = gsap.to(path, {
-              t: 1,
-              duration: 1.6,
-              ease: "power3.inOut",
-              onUpdate: () => {
-                const x = width * (0.1 + path.t * 0.8);
-                const y = height * (0.5 + Math.sin(path.t * Math.PI * 2) * 0.18);
-                if (x - lastX < step) return;
-                lastX = x;
-                show(x, y, 350);
-              },
-            });
-          },
-        });
 
     const mm = gsap.matchMedia();
 
@@ -100,7 +95,7 @@ const CursorPhotoTrail = ({ items = DEFAULT_ITEMS, className = "" }: CursorPhoto
         if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
 
         if (Math.hypot(x - lastX, y - lastY) > threshold) {
-          show(x, y, 350);
+          show(x, y, 420);
           lastX = x;
           lastY = y;
         }
@@ -114,22 +109,22 @@ const CursorPhotoTrail = ({ items = DEFAULT_ITEMS, className = "" }: CursorPhoto
       }
 
       function startTrail() {
-        if (isActive || !wrapper) return;
+        if (isActive) return;
         isActive = true;
-        wrapper.addEventListener("mousemove", onMove);
-        wrapper.addEventListener("mouseleave", onMouseLeave);
+        target.addEventListener("mousemove", onMove);
+        target.addEventListener("mouseleave", onMouseLeave);
       }
 
       function stopTrail() {
-        if (!isActive || !wrapper) return;
+        if (!isActive) return;
         isActive = false;
-        wrapper.removeEventListener("mousemove", onMove);
-        wrapper.removeEventListener("mouseleave", onMouseLeave);
+        target.removeEventListener("mousemove", onMove);
+        target.removeEventListener("mouseleave", onMouseLeave);
         reset();
       }
 
       const trigger = ScrollTrigger.create({
-        trigger: wrapper,
+        trigger: target,
         start: "top bottom",
         end: "bottom top",
         onEnter: startTrail,
@@ -137,6 +132,11 @@ const CursorPhotoTrail = ({ items = DEFAULT_ITEMS, className = "" }: CursorPhoto
         onLeave: stopTrail,
         onLeaveBack: stopTrail,
       });
+
+      const initialRect = target.getBoundingClientRect();
+      if (initialRect.top < window.innerHeight && initialRect.bottom > 0) {
+        startTrail();
+      }
 
       return () => {
         stopTrail();
@@ -161,7 +161,7 @@ const CursorPhotoTrail = ({ items = DEFAULT_ITEMS, className = "" }: CursorPhoto
         }
       }
 
-      window.addEventListener("scroll", onScroll);
+      window.addEventListener("scroll", onScroll, { passive: true });
 
       return () => {
         window.removeEventListener("scroll", onScroll);
@@ -170,24 +170,74 @@ const CursorPhotoTrail = ({ items = DEFAULT_ITEMS, className = "" }: CursorPhoto
     });
 
     return () => {
+      showRef.current = null;
       mm.revert();
-      intro?.kill();
-      introTween?.kill();
       reset();
     };
-  }, []);
+  }, [listenOnParent]);
+
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    if (!wrapper || !active || hasPlayedIntroRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let introTween: gsap.core.Tween | undefined;
+
+    const intro = ScrollTrigger.create({
+      trigger: wrapper,
+      start: "top 25%",
+      once: true,
+      onEnter: () => {
+        if (hasPlayedIntroRef.current) return;
+        hasPlayedIntroRef.current = true;
+        const { width, height } = wrapper.getBoundingClientRect();
+        if (width === 0 || height === 0) return;
+        const isDesktop = width >= 768;
+        const startRatio = isDesktop ? 0.34 : 0.14;
+        const spanRatio = isDesktop ? 0.56 : 0.72;
+        const step = Math.max(width / 12, 60);
+        const path = { t: 0 };
+        let lastX = -Infinity;
+        introTween = gsap.to(path, {
+          t: 1,
+          duration: 1.6,
+          ease: "power3.inOut",
+          onUpdate: () => {
+            const x = width * (startRatio + path.t * spanRatio);
+            const y = height * (0.52 + Math.sin(path.t * Math.PI * 2) * 0.16);
+            if (x - lastX < step) return;
+            lastX = x;
+            showRef.current?.(x, y, 420);
+          },
+        });
+      },
+    });
+
+    return () => {
+      intro.kill();
+      introTween?.kill();
+    };
+  }, [active]);
 
   return (
     <div ref={wrapperRef} className={cn("relative w-full h-full overflow-x-clip", className)}>
-      {items.map((item, i) => (
-        <div key={i} data-trail="item" className="invisible rounded w-[15em] h-[20em] absolute top-0 left-0 overflow-hidden pointer-events-none">
-          {item.videoSrc ? (
-            <video src={item.videoSrc} className="object-cover w-full h-full" autoPlay loop muted playsInline />
-          ) : (
-            <img src={item.imageSrc} alt="" className="object-cover w-full h-full" />
-          )}
-        </div>
-      ))}
+      {items.map((item) => {
+        const key = item.videoSrc ?? item.imageSrc;
+        return (
+          <div
+            key={key}
+            data-trail="item"
+            aria-hidden="true"
+            className="invisible rounded-[var(--radius)] border border-white/20 bg-secondary/20 shadow-[0_16px_40px_-12px_rgb(0_0_0/0.45)] w-[clamp(10.5rem,16vw,15.5rem)] aspect-[4/3] absolute top-0 left-0 overflow-hidden pointer-events-none will-change-transform"
+          >
+            {item.videoSrc ? (
+              <video src={item.videoSrc} className="object-cover w-full h-full" autoPlay loop muted playsInline />
+            ) : (
+              <Media src={item.imageSrc} alt={item.imageAlt ?? "Featured engineering work"} className="object-cover w-full h-full" />
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 };
