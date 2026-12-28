@@ -122,6 +122,62 @@ const TEAM_ITEMS = [
   },
 ];
 
+const SOLUTION_ITEMS = [
+  {
+    number: "01",
+    title: "Smart Industrial Systems",
+    description: "Integrated monitoring, control, and instrumentation designed to streamline technical workflows and improve operational visibility.",
+    imageSrc: "https://img.b2bpic.net/free-photo/scene-with-business-person-working-futuristic-office-job_23-2151003722.jpg",
+    imageAlt: "Scene with business person working futuristic office job"
+  },
+  {
+    number: "02",
+    title: "Automation & Robotics",
+    description: "Dependable automated assemblies and precision mechanisms engineered for repeatable motion, handling, and process support.",
+    imageSrc: "https://img.b2bpic.net/free-photo/ai-powered-device-concept_23-2151924143.jpg",
+    imageAlt: "Ai powered device concept"
+  },
+  {
+    number: "03",
+    title: "Digital Engineering Platforms",
+    description: "Purpose-built web tools, operational dashboards, and software workflows connecting hardware systems with intuitive user control.",
+    imageSrc: "https://img.b2bpic.net/free-photo/transistors_1160-25.jpg",
+    imageAlt: "Transistors"
+  },
+  {
+    number: "04",
+    title: "Connected IoT Architecture",
+    description: "Sensor nodes, embedded firmware, and structured communication pipelines built for dependable operation across field environments.",
+    imageSrc: "https://img.b2bpic.net/free-photo/computer-dark-room-with-graphs-screen_169016-54998.jpg",
+    imageAlt: "Computer in a dark room with graphs on the screen"
+  },
+  {
+    number: "05",
+    title: "Rapid Prototyping & R&D",
+    description: "Functional proof-of-concept builds, CAD validation, and iterative lab testing to verify feasibility before full production.",
+    imageSrc: "https://img.b2bpic.net/free-photo/smartwatch-with-message-icons-world-map_1134-386.jpg",
+    imageAlt: "Smartwatch with message icons and a world map"
+  },
+  {
+    number: "06",
+    title: "Sustainable Engineering",
+    description: "Resource-conscious designs prioritizing energy efficiency, repairability, and durable material choices for lasting value.",
+    imageSrc: "https://img.b2bpic.net/free-photo/d-printing-progress_93675-131834.jpg",
+    imageAlt: "D printing in progress"
+  }
+];
+
+const HERO_TRAIL_ITEMS = [
+  { imageSrc: PROJECT_ITEMS[0].imageSrc, imageAlt: PROJECT_ITEMS[0].imageAlt },
+  { imageSrc: SOLUTION_ITEMS[0].imageSrc, imageAlt: SOLUTION_ITEMS[0].imageAlt },
+  { imageSrc: PROJECT_ITEMS[1].imageSrc, imageAlt: PROJECT_ITEMS[1].imageAlt },
+  { imageSrc: SOLUTION_ITEMS[1].imageSrc, imageAlt: SOLUTION_ITEMS[1].imageAlt },
+  { imageSrc: PROJECT_ITEMS[2].imageSrc, imageAlt: PROJECT_ITEMS[2].imageAlt },
+  { imageSrc: SOLUTION_ITEMS[3].imageSrc, imageAlt: SOLUTION_ITEMS[3].imageAlt },
+  { imageSrc: PROJECT_ITEMS[3].imageSrc, imageAlt: PROJECT_ITEMS[3].imageAlt },
+  { imageSrc: SOLUTION_ITEMS[5].imageSrc, imageAlt: SOLUTION_ITEMS[5].imageAlt },
+];
+
 export default function HomePage() {
   return (
     <>
@@ -141,6 +197,7 @@ export default function HomePage() {
             text: "Contact Us",
             href: "#contact"
           }}
+          trailItems={HERO_TRAIL_ITEMS}
         />
       </div>
 
@@ -179,50 +236,7 @@ export default function HomePage() {
           title="Solutions Built to Perform"
           description="From early concept exploration to functional deployment, our engineering solutions address practical challenges with precision and clarity."
           ariaLabel="Innovation and solutions"
-          items={[
-            {
-              number: "01",
-              title: "Smart Industrial Systems",
-              description: "Integrated monitoring, control, and instrumentation designed to streamline technical workflows and improve operational visibility.",
-              imageSrc: "https://img.b2bpic.net/free-photo/scene-with-business-person-working-futuristic-office-job_23-2151003722.jpg",
-              imageAlt: "Scene with business person working futuristic office job"
-            },
-            {
-              number: "02",
-              title: "Automation & Robotics",
-              description: "Dependable automated assemblies and precision mechanisms engineered for repeatable motion, handling, and process support.",
-              imageSrc: "https://img.b2bpic.net/free-photo/ai-powered-device-concept_23-2151924143.jpg",
-              imageAlt: "Ai powered device concept"
-            },
-            {
-              number: "03",
-              title: "Digital Engineering Platforms",
-              description: "Purpose-built web tools, operational dashboards, and software workflows connecting hardware systems with intuitive user control.",
-              imageSrc: "https://img.b2bpic.net/free-photo/transistors_1160-25.jpg",
-              imageAlt: "Transistors"
-            },
-            {
-              number: "04",
-              title: "Connected IoT Architecture",
-              description: "Sensor nodes, embedded firmware, and structured communication pipelines built for dependable operation across field environments.",
-              imageSrc: "https://img.b2bpic.net/free-photo/computer-dark-room-with-graphs-screen_169016-54998.jpg",
-              imageAlt: "Computer in a dark room with graphs on the screen"
-            },
-            {
-              number: "05",
-              title: "Rapid Prototyping & R&D",
-              description: "Functional proof-of-concept builds, CAD validation, and iterative lab testing to verify feasibility before full production.",
-              imageSrc: "https://img.b2bpic.net/free-photo/smartwatch-with-message-icons-world-map_1134-386.jpg",
-              imageAlt: "Smartwatch with message icons and a world map"
-            },
-            {
-              number: "06",
-              title: "Sustainable Engineering",
-              description: "Resource-conscious designs prioritizing energy efficiency, repairability, and durable material choices for lasting value.",
-              imageSrc: "https://img.b2bpic.net/free-photo/d-printing-progress_93675-131834.jpg",
-              imageAlt: "D printing in progress"
-            }
-          ]}
+          items={SOLUTION_ITEMS}
         />
       </div>
 
