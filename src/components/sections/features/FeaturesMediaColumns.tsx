@@ -5,6 +5,7 @@ import AppearOnScroll from "@/components/animation/AppearOnScroll";
 type FeatureItem = {
   title: string;
   description: string;
+  imageAlt?: string;
 } & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
 
 type FeaturesMediaColumnsProps = {
@@ -69,7 +70,7 @@ const FeaturesMediaColumns = ({
             <AppearOnScroll key={item.title} variant="slide-up" delay={index * 0.08} className="h-full">
               <div className="flex flex-col gap-3 xl:gap-3.5 2xl:gap-4 h-full">
                 <div className="relative aspect-square rounded overflow-hidden bg-secondary text-secondary-foreground">
-                  <ParallaxImage src={item.imageSrc} videoSrc={item.videoSrc} />
+                  <ParallaxImage src={item.imageSrc} videoSrc={item.videoSrc} alt={item.imageAlt ?? item.title} />
                 </div>
                 <div className="flex flex-col gap-2">
                   <h3 className="text-xl md:text-2xl 2xl:text-3xl font-semibold leading-tight">{item.title}</h3>

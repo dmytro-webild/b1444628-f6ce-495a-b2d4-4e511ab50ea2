@@ -10,6 +10,7 @@ type AboutTextFillProps = {
   primaryButton?: { text: string; href: string };
   secondaryButton?: { text: string; href: string };
   textAnimation: "slide-up" | "fade-blur" | "fade";
+  imageAlt?: string;
 } & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
 
 const AboutTextFill = ({
@@ -19,6 +20,7 @@ const AboutTextFill = ({
   primaryButton,
   secondaryButton,
   imageSrc,
+  imageAlt = "",
   videoSrc,
   textAnimation,
 }: AboutTextFillProps) => {
@@ -60,7 +62,7 @@ const AboutTextFill = ({
         </div>
 
         <div className="relative overflow-hidden rounded aspect-square md:aspect-video">
-          <ParallaxImage src={imageSrc} videoSrc={videoSrc} />
+          <ParallaxImage src={imageSrc} videoSrc={videoSrc} alt={imageAlt} />
         </div>
       </div>
     </section>

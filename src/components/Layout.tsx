@@ -7,23 +7,39 @@ export default function Layout() {
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground">
       <header data-webild-section="Header">
         <NavbarFullscreenStatic
-          logo="Le Cercle"
+          logo="CEFABEX"
           navItems={[
             {
-              name: "Properties",
-              href: "#properties"
+              name: "Home",
+              href: "#hero"
             },
             {
-              name: "About",
+              name: "About Us",
               href: "#about"
             },
             {
-              name: "Contact",
+              name: "Our Expertise",
+              href: "#expertise"
+            },
+            {
+              name: "Innovation & Solutions",
+              href: "#solutions"
+            },
+            {
+              name: "Our Projects",
+              href: "#projects"
+            },
+            {
+              name: "Our Team",
+              href: "#team"
+            },
+            {
+              name: "Contact Us",
               href: "#contact"
             }
           ]}
           ctaButton={{
-            text: "Book a Tour",
+            text: "Contact Us",
             href: "#contact"
           }}
         />
@@ -35,65 +51,65 @@ export default function Layout() {
         <FooterBasic
           columns={[
             {
-              title: "Properties",
+              title: "Navigation",
               items: [
                 {
-                  label: "Villas",
-                  href: "#properties"
+                  label: "Home",
+                  href: "#hero"
                 },
                 {
-                  label: "Apartments",
-                  href: "#"
+                  label: "About Us",
+                  href: "#about"
                 },
                 {
-                  label: "Penthouses",
-                  href: "#"
+                  label: "Our Expertise",
+                  href: "#expertise"
                 },
                 {
-                  label: "New Developments",
-                  href: "#"
+                  label: "Our Projects",
+                  href: "#projects"
                 }
               ]
             },
             {
-              title: "Services",
+              title: "Solutions",
               items: [
                 {
-                  label: "Property Search",
-                  href: "#"
+                  label: "Smart Systems",
+                  href: "#solutions"
                 },
                 {
-                  label: "Legal Assistance",
-                  href: "#"
+                  label: "Automation & Robotics",
+                  href: "#solutions"
                 },
                 {
-                  label: "Interior Design",
-                  href: "#"
+                  label: "Digital Platforms",
+                  href: "#solutions"
                 },
                 {
-                  label: "Property Management",
-                  href: "#"
+                  label: "Rapid Prototyping",
+                  href: "#solutions"
                 }
               ]
             },
             {
-              title: "Locations",
+              title: "Industries",
               items: [
                 {
-                  label: "Golden Mile",
-                  href: "#"
+                  label: "Manufacturing",
+                  href: "#industries"
                 },
                 {
-                  label: "Puerto Banús",
-                  href: "#"
+                  label: "Energy & Mobility",
+                  href: "#industries"
                 },
                 {
-                  label: "Sierra Blanca",
-                  href: "#"
+                  label: "Healthcare Tech",
+                  href: "#industries"
                 },
                 {
-                  label: "La Zagaleta",
-                  href: "#"
+                  label: "Smart Infrastructure",
+                  href: "#industries"
                 }
               ]
             },
@@ -101,26 +117,22 @@ export default function Layout() {
               title: "Company",
               items: [
                 {
-                  label: "About Us",
-                  href: "#"
+                  label: "Our Team",
+                  href: "#team"
                 },
                 {
-                  label: "Contact",
+                  label: "Contact Us",
                   href: "#contact"
                 },
                 {
-                  label: "Privacy Policy",
-                  href: "#"
-                },
-                {
-                  label: "Terms of Service",
-                  href: "#"
+                  label: "Collaboration Enquiry",
+                  href: "#contact"
                 }
               ]
             }
           ]}
-          leftText="© 2026 Le Cercle. All rights reserved."
-          rightText="Marbella, Costa del Sol"
+          leftText="© 2026 Cefabex Innovations. All rights reserved."
+          rightText="Engineering & Technology"
         />
       </footer>
     </div>
