@@ -264,7 +264,7 @@ export default function HomePage() {
         data-section="hero"
       >
         <HeroVideoScroll
-          videoSrc="video://modern creative tech team working on laptops in office"
+          videoSrc="https://videos.pexels.com/video-files/7581342/7581342-hd_1280_720_30fps.mp4"
           scrollLength="300vh"
           walkthroughTitles={["BUILD", "REACH", "GROW"]}
           textAnimation="slide-up"
