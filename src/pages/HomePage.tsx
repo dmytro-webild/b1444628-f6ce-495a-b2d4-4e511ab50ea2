@@ -71,8 +71,8 @@ const PROJECT_ITEMS = [
   {
     title: "Automated Inspection Cell",
     description: "A vision-guided mechanical fixture and control interface engineered to streamline repeatable component checks and quality verification.",
-    imageSrc: "https://storage.googleapis.com/webild/default/templates/luxury-real-estate/statement-1600.webp",
-    imageAlt: "precision robotic arm automated inspection laboratory warm neutral lighting",
+    imageSrc: "https://img.b2bpic.net/free-photo/japanese-subway-train-system-passenger-information-display-screen_23-2148954824.jpg",
+    imageAlt: "Japanese subway train system passenger information display screen",
     tone: "secondary" as const,
   },
   {
