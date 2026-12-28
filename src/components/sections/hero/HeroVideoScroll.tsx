@@ -6,15 +6,19 @@ import { motion, AnimatePresence, useReducedMotion, useScroll, useTransform } fr
 import WordByWordReveal from "@/components/animation/WordByWordReveal";
 import CursorPhotoTrail, { type CursorPhotoTrailItem } from "@/components/animation/CursorPhotoTrail";
 import AvatarGroup from "@/components/display/AvatarGroup";
+import Media from "@/components/kit/Media";
 import { localMediaSrc } from "@/components/kit/mediaSrc";
 import { primeVideo } from "@/components/kit/videoPlayback";
 
 gsap.registerPlugin(ScrollTrigger);
 
 type HeroVideoScrollProps = {
-  videoSrc: string;
+  videoSrc?: string;
   posterSrc?: string;
+  logoSrc?: string;
+  logoAlt?: string;
   tag: string;
+  tagline?: string;
   title: string;
   description: string;
   primaryButton: { text: string; href: string };
@@ -28,7 +32,10 @@ type HeroVideoScrollProps = {
 const HeroVideoScroll = ({
   videoSrc,
   posterSrc,
+  logoSrc,
+  logoAlt = "Brand emblem",
   tag,
+  tagline,
   title,
   description,
   primaryButton,
@@ -49,13 +56,25 @@ const HeroVideoScroll = ({
     offset: ["start start", "end end"],
   });
 
-  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.07]);
+  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.09]);
+  const emblemRotate = useTransform(scrollYProgress, [0, 1], [0, 10]);
   const contentY = useTransform(scrollYProgress, [0, 0.7], [0, -64]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.55, 0.78], [1, 0.85, 0.1]);
   const contentScale = useTransform(scrollYProgress, [0, 0.7], [1, 0.96]);
   const cueOpacity = useTransform(scrollYProgress, [0, 0.12], [1, 0]);
 
   useEffect(() => {
+    if (!isVideoLoaded) return;
+    const dismissTimer = setTimeout(() => setShowLoader(false), 600);
+    return () => clearTimeout(dismissTimer);
+  }, [isVideoLoaded]);
+
+  useEffect(() => {
+    if (!videoSrc) {
+      const readyTimer = setTimeout(() => setIsVideoLoaded(true), 550);
+      return () => clearTimeout(readyTimer);
+    }
+
     const video = videoRef.current;
     if (!video) {
       setIsVideoLoaded(true);
@@ -87,7 +106,7 @@ const HeroVideoScroll = ({
 
   useGSAP(
     () => {
-      if (!isVideoLoaded || reduceMotion) return;
+      if (!videoSrc || !isVideoLoaded || reduceMotion) return;
 
       const video = videoRef.current;
       if (!video) return;
@@ -138,16 +157,28 @@ const HeroVideoScroll = ({
           <motion.div
             className="fixed inset-0 z-1001 flex flex-col items-center justify-center bg-foreground"
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
           >
             <motion.div
-              className="flex flex-col items-center gap-6"
+              className="flex flex-col items-center gap-5"
+              initial={{ opacity: 1, y: 0 }}
               animate={isVideoLoaded ? { opacity: 0, y: -20 } : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
+              transition={{ duration: 0.4 }}
               onAnimationComplete={() => {
                 if (isVideoLoaded) setShowLoader(false);
               }}
             >
+              {logoSrc && (
+                <div className="flex h-16 w-20 items-center justify-center rounded-xl bg-white p-1.5 shadow-lg">
+                  <Media
+                    src={logoSrc}
+                    alt={logoAlt}
+                    style={{ clipPath: "inset(0 0 4.5% 0)" }}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+              )}
+
               <div className="relative">
                 <span className="text-base md:text-lg 2xl:text-xl font-medium tracking-tight text-background/20">
                   {tag}
@@ -156,7 +187,7 @@ const HeroVideoScroll = ({
                   className="absolute inset-0 text-base md:text-lg 2xl:text-xl font-medium tracking-tight text-background"
                   initial={{ clipPath: "inset(0% 100% 0% 0%)" }}
                   animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-                  transition={{ duration: 1.8, ease: [0.76, 0, 0.24, 1] }}
+                  transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
                 >
                   {tag}
                 </motion.span>
@@ -164,12 +195,12 @@ const HeroVideoScroll = ({
 
               <div className="w-48 h-0.5 bg-background/20 rounded-full overflow-hidden">
                 <motion.div
-                  className="h-full bg-background rounded-full"
+                  className="h-full bg-accent rounded-full"
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: isVideoLoaded ? 1 : 0.9 }}
                   style={{ originX: 0 }}
                   transition={{
-                    duration: isVideoLoaded ? 0.3 : 2.5,
+                    duration: isVideoLoaded ? 0.3 : 1.2,
                     ease: [0.76, 0, 0.24, 1]
                   }}
                 />
@@ -179,33 +210,65 @@ const HeroVideoScroll = ({
         )}
       </AnimatePresence>
 
-      <div ref={sectionRef} className={reduceMotion ? "relative h-svh mb-20" : "relative h-[300vh] mb-20"}>
+      <div ref={sectionRef} className={reduceMotion ? "relative h-svh mb-20" : "relative h-[240vh] mb-20"}>
         <section
           aria-label="Hero section"
-          className="sticky top-0 overflow-hidden flex flex-col justify-between w-full h-svh"
+          className="sticky top-0 overflow-hidden flex flex-col justify-between w-full h-svh bg-foreground"
         >
         <motion.div
           className="absolute inset-0 will-change-transform"
           style={reduceMotion ? undefined : { scale: videoScale }}
         >
-          <video
-            ref={videoRef}
-            src={localMediaSrc(videoSrc)}
-            poster={localMediaSrc(posterSrc)}
-            muted
-            playsInline
-            preload="auto"
-            className="absolute inset-0 w-full h-full object-cover"
-          />
+          {videoSrc ? (
+            <video
+              ref={videoRef}
+              src={localMediaSrc(videoSrc)}
+              poster={localMediaSrc(posterSrc)}
+              muted
+              playsInline
+              preload="auto"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          ) : (
+            <div className="relative h-full w-full bg-foreground">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-28 -right-24 size-[34rem] md:size-[48rem] rounded-full bg-accent/20 blur-3xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-32 -left-24 size-[28rem] md:size-[42rem] rounded-full bg-accent/12 blur-3xl"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,color-mix(in_srgb,var(--accent)_18%,transparent),transparent_50%),linear-gradient(135deg,var(--foreground)_0%,color-mix(in_srgb,var(--foreground)_86%,black)_100%)]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle,var(--background)_1px,transparent_1.5px)] [background-size:28px_28px]"
+              />
+              {logoSrc && (
+                <motion.div
+                  aria-hidden="true"
+                  style={reduceMotion ? undefined : { rotate: emblemRotate }}
+                  className="pointer-events-none hidden lg:flex absolute lg:right-[3%] xl:right-[4%] top-1/2 -translate-y-1/2 lg:w-[24rem] xl:w-[30rem] 2xl:w-[34rem] aspect-square rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-sm p-8 xl:p-12 items-center justify-center shadow-2xl"
+                >
+                  <div className="w-full h-full rounded-full bg-white/95 p-5 xl:p-7 flex items-center justify-center shadow-inner">
+                    <Media
+                      src={logoSrc}
+                      alt=""
+                      style={{ clipPath: "inset(0 0 4.5% 0)" }}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                </motion.div>
+              )}
+            </div>
+          )}
         </motion.div>
 
         <div
-          className="absolute inset-0 bg-black/35 pointer-events-none"
-          aria-hidden="true"
-        />
-
-        <div
-          className="absolute z-0 left-0 top-0 w-[150vw] h-[150vw] -translate-x-1/2 -translate-y-1/2 backdrop-blur mask-[radial-gradient(circle,black_20%,transparent_70%)] pointer-events-none"
+          className="absolute inset-0 bg-gradient-to-b from-black/75 via-black/60 to-black/75 lg:bg-gradient-to-r lg:from-black/75 lg:via-black/45 lg:to-black/25 pointer-events-none"
           aria-hidden="true"
         />
 
@@ -219,37 +282,52 @@ const HeroVideoScroll = ({
         )}
 
         <motion.div
-          className="relative z-20 w-full max-w-6xl px-6 mx-auto pt-35 will-change-transform"
+          className="relative z-20 w-full max-w-6xl px-6 mx-auto pt-28 md:pt-35 will-change-transform"
           style={reduceMotion ? undefined : { y: contentY, opacity: contentOpacity, scale: contentScale }}
         >
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={!showLoader ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col gap-3 w-full md:w-6/10 lg:w-1/2 xl:w-45/100 2xl:w-4/10 [text-shadow:0_2px_20px_rgb(0_0_0/0.4)]"
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col gap-3 w-full md:w-7/10 lg:w-6/10 xl:w-55/100 [text-shadow:0_2px_20px_rgb(0_0_0/0.4)]"
           >
-            <div className="px-3 py-1 mb-1 text-sm card rounded w-fit [text-shadow:none]">
-              <p>{tag}</p>
+            <div className="flex flex-wrap items-center gap-2.5 mb-1 [text-shadow:none]">
+              <div className="inline-flex items-center gap-2.5 px-3 py-1.5 text-sm card rounded w-fit text-foreground">
+                {logoSrc && (
+                  <Media
+                    src={logoSrc}
+                    alt={logoAlt}
+                    style={{ clipPath: "inset(0 0 4.5% 0)" }}
+                    className="h-5 w-7 object-contain shrink-0"
+                  />
+                )}
+                <span>{tag}</span>
+              </div>
+              {tagline && (
+                <span className="rounded border border-white/25 bg-white/10 px-2.5 py-1.5 font-mono text-[11px] tracking-[0.14em] uppercase text-white/90 backdrop-blur-sm">
+                  {tagline}
+                </span>
+              )}
             </div>
 
             <WordByWordReveal
               text={title}
               variant={textAnimation}
               tag="h1"
-              className="text-4xl md:text-6xl 2xl:text-7xl leading-[1.15] font-semibold text-white text-balance"
+              className="text-4xl sm:text-5xl md:text-6xl 2xl:text-7xl leading-[1.12] font-semibold text-white text-balance"
             />
 
             <WordByWordReveal
               text={description}
               variant={textAnimation}
               tag="p"
-              className="text-base md:text-lg 2xl:text-xl text-white leading-snug text-balance"
+              className="max-w-xl text-base md:text-lg 2xl:text-xl text-white/90 leading-snug text-balance"
             />
 
             <div className="flex flex-wrap gap-3 mt-2 md:mt-3 [text-shadow:none]">
-              <a href={primaryButton.href} className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-primary bg-primary text-primary-foreground">{primaryButton.text}</a>
+              <a href={primaryButton.href} className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-primary bg-background text-foreground hover:opacity-90 transition-opacity">{primaryButton.text}</a>
               {secondaryButton && (
-                <a href={secondaryButton.href} className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-secondary bg-secondary text-secondary-foreground">{secondaryButton.text}</a>
+                <a href={secondaryButton.href} className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-secondary bg-white/15 border border-white/25 text-white backdrop-blur-sm hover:bg-white/25 transition-colors">{secondaryButton.text}</a>
               )}
             </div>
 

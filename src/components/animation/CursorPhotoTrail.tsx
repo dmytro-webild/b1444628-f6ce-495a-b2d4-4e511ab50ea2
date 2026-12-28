@@ -11,9 +11,15 @@ gsap.registerPlugin(ScrollTrigger);
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
-export type CursorPhotoTrailItem =
+export type CursorPhotoTrailItem = (
   | { imageSrc: string; imageAlt?: string; videoSrc?: never }
-  | { videoSrc: string; imageAlt?: string; imageSrc?: never };
+  | { videoSrc: string; imageAlt?: string; imageSrc?: never }
+) & {
+  fit?: "cover" | "contain";
+  positionClass?: string;
+  bgClass?: string;
+  trimBottom?: boolean;
+};
 
 interface CursorPhotoTrailProps {
   items?: CursorPhotoTrailItem[];
@@ -23,11 +29,11 @@ interface CursorPhotoTrailProps {
 }
 
 const DEFAULT_ITEMS: CursorPhotoTrailItem[] = [
-  { imageSrc: "https://images.pexels.com/photos/1179863/pexels-photo-1179863.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=2" },
-  { imageSrc: "https://images.pexels.com/photos/10499488/pexels-photo-10499488.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=3" },
-  { imageSrc: "https://images.pexels.com/photos/10923534/pexels-photo-10923534.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=2" },
-  { imageSrc: "https://images.pexels.com/photos/11979193/pexels-photo-11979193.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=2" },
-  { imageSrc: "https://images.pexels.com/photos/12010421/pexels-photo-12010421.jpeg?auto=compress&cs=tinysrgb&w=1200&_wi=1" },
+  { imageSrc: "https://storage.googleapis.com/webild/users/user_3O5kXIYlxvcRU0AG7VqhwAFBLnh/uploaded-1798480860492-c6lxmfx6.png", imageAlt: "Cefabex Innovations emblem logo", fit: "contain", bgClass: "bg-white", trimBottom: true },
+  { imageSrc: "https://storage.googleapis.com/webild/users/user_3O5kXIYlxvcRU0AG7VqhwAFBLnh/uploaded-1798480860494-aepl6y9p.jpg", imageAlt: "Fathima Rahna R, Founder & MD", fit: "contain", bgClass: "bg-white" },
+  { imageSrc: "https://storage.googleapis.com/webild/users/user_3O5kXIYlxvcRU0AG7VqhwAFBLnh/uploaded-1798480860494-7cqflnmb.jpg", imageAlt: "Cefabex Innovations team", positionClass: "object-top" },
+  { imageSrc: "https://storage.googleapis.com/webild/users/user_3O5kXIYlxvcRU0AG7VqhwAFBLnh/uploaded-1798480860495-nswm4qsr.jpg", imageAlt: "District Level Ideation Camp achievement", fit: "contain", bgClass: "bg-white" },
+  { imageSrc: "https://storage.googleapis.com/webild/users/user_3O5kXIYlxvcRU0AG7VqhwAFBLnh/uploaded-1798480860495-xor97lf4.jpg", imageAlt: "Cefabex Innovations IoT Expo Rover" },
 ];
 
 const CursorPhotoTrail = ({
@@ -228,12 +234,24 @@ const CursorPhotoTrail = ({
             key={key}
             data-trail="item"
             aria-hidden="true"
-            className="invisible rounded-[var(--radius)] border border-white/20 bg-secondary/20 shadow-[0_16px_40px_-12px_rgb(0_0_0/0.45)] w-[clamp(10.5rem,16vw,15.5rem)] aspect-[4/3] absolute top-0 left-0 overflow-hidden pointer-events-none will-change-transform"
+            className={cn(
+              "invisible rounded-[var(--radius)] border border-white/25 shadow-[0_16px_40px_-12px_rgb(0_0_0/0.45)] w-[clamp(9.5rem,16vw,15.5rem)] aspect-[4/3] absolute top-0 left-0 overflow-hidden pointer-events-none will-change-transform",
+              item.bgClass ?? "bg-secondary/20"
+            )}
           >
             {item.videoSrc ? (
               <video src={item.videoSrc} className="object-cover w-full h-full" autoPlay loop muted playsInline />
             ) : (
-              <Media src={item.imageSrc} alt={item.imageAlt ?? "Featured engineering work"} className="object-cover w-full h-full" />
+              <Media
+                src={item.imageSrc}
+                alt={item.imageAlt ?? "Cefabex Innovations showcase"}
+                style={item.trimBottom ? { clipPath: "inset(0 0 4.5% 0)" } : undefined}
+                className={cn(
+                  "w-full h-full",
+                  item.fit === "contain" ? "object-contain p-1.5" : "object-cover",
+                  item.positionClass
+                )}
+              />
             )}
           </div>
         );

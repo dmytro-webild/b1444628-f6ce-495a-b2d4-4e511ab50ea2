@@ -9,6 +9,13 @@ import "@/components/kit/videoPlayback";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
+type ContactDetailItem = {
+  label: string;
+  value: string;
+  href?: string;
+  external?: boolean;
+};
+
 type ContactParallaxCardProps = {
   title: string;
   inputs: { name: string; type: string; placeholder: string; required?: boolean }[];
@@ -16,13 +23,19 @@ type ContactParallaxCardProps = {
   buttonText: string;
   footerText: string;
   footerLink?: { text: string; href: string; imageSrc?: string; imageAlt?: string };
+  imageSrc?: string;
   imageAlt?: string;
+  videoSrc?: string;
   posterSrc?: string;
+  emblemSrc?: string;
+  contactDetails?: ContactDetailItem[];
+  contactHeading?: string;
+  contactTagline?: string;
   onSubmit?: (data: Record<string, string>) => void;
   successText?: string;
   sendingText?: string;
   errorText?: string;
-} & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
+};
 
 const ContactParallaxCard = ({
   title,
@@ -30,6 +43,10 @@ const ContactParallaxCard = ({
   imageAlt = "",
   videoSrc,
   posterSrc,
+  emblemSrc,
+  contactDetails,
+  contactHeading,
+  contactTagline,
   inputs,
   textarea,
   buttonText,
@@ -76,7 +93,7 @@ const ContactParallaxCard = ({
     <section
       ref={sectionRef}
       aria-label="Contact section"
-      className="relative overflow-hidden h-[90svh] my-20"
+      className="relative overflow-hidden min-h-[82svh] py-16 md:py-20 my-20 bg-foreground flex items-center"
     >
       <motion.div
         className="absolute inset-0 will-change-transform"
@@ -95,22 +112,52 @@ const ContactParallaxCard = ({
             preload="metadata"
             className="absolute inset-0 w-full h-[120%] -top-[10%] object-cover rounded-none"
           />
-        ) : (
+        ) : imageSrc ? (
           <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="absolute inset-0 w-full h-[120%] -top-[10%] object-cover rounded-none" />
+        ) : (
+          <div className="relative h-full w-full bg-foreground">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-24 top-0 size-[32rem] rounded-full bg-accent/20 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-24 bottom-0 size-[26rem] rounded-full bg-accent/12 blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-[0.06] bg-[radial-gradient(circle,var(--background)_1px,transparent_1.5px)] [background-size:26px_26px]"
+            />
+            {emblemSrc && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute right-[4%] top-1/2 -translate-y-1/2 hidden lg:flex size-[26rem] items-center justify-center rounded-full border border-white/10 bg-white/[0.04] p-10 opacity-40"
+              >
+                <div className="flex h-full w-full items-center justify-center rounded-full bg-white/90 p-6">
+                  <Media
+                    src={emblemSrc}
+                    alt=""
+                    style={{ clipPath: "inset(0 0 4.5% 0)" }}
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
         )}
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-black/30" />
       </motion.div>
 
-      <div className="relative z-10 flex items-center h-full px-8 md:px-12">
-        <div className="mx-auto w-full max-w-6xl px-6">
+      <div className="relative z-10 w-full px-6">
+        <div className="mx-auto flex w-full max-w-6xl flex-col lg:flex-row items-stretch lg:items-center justify-between gap-10">
           <motion.div
             initial={reduceMotion ? false : { opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={reduceMotion ? { duration: 0 } : { duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-            className="w-full md:w-1/2 lg:w-5/12 rounded border border-white/10 bg-white/10 backdrop-blur-xl p-6 md:p-10"
+            className="w-full lg:w-[54%] rounded-[var(--radius)] border border-white/15 bg-white/10 backdrop-blur-xl p-6 md:p-10"
           >
-            <h2 className="mb-6 text-2xl md:text-3xl 2xl:text-4xl font-semibold text-white">
+            <h2 className="mb-6 text-2xl md:text-3xl 2xl:text-4xl font-semibold text-white text-balance">
               {title}
             </h2>
 
@@ -128,7 +175,7 @@ const ContactParallaxCard = ({
                     required={input.required}
                     aria-label={input.placeholder}
                     className={cn(
-                      "w-full h-13 rounded border border-white/15 bg-white/10 px-5 text-base text-white placeholder:text-white/40 focus:border-accent/50 focus:outline-none",
+                      "w-full h-13 rounded border border-white/15 bg-white/10 px-5 text-base text-white placeholder:text-white/50 focus:border-accent/60 focus:outline-none",
                       inputs.length % 2 === 1 && index === inputs.length - 1 && "md:col-span-2"
                     )}
                   />
@@ -142,9 +189,9 @@ const ContactParallaxCard = ({
                   value={formData[textarea.name] || ""}
                   onChange={(e) => setFormData({ ...formData, [textarea.name]: e.target.value })}
                   required={textarea.required}
-                  rows={textarea.rows || 5}
+                  rows={textarea.rows || 4}
                   aria-label={textarea.placeholder}
-                  className="w-full resize-none rounded border border-white/15 bg-white/10 px-5 py-3 text-base text-white placeholder:text-white/40 focus:border-accent/50 focus:outline-none"
+                  className="w-full resize-none rounded border border-white/15 bg-white/10 px-5 py-3 text-base text-white placeholder:text-white/50 focus:border-accent/60 focus:outline-none"
                 />
               )}
 
@@ -158,8 +205,8 @@ const ContactParallaxCard = ({
               </button>
             </form>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
-              <p className="text-base text-white/75">{footerText}</p>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-6">
+              <p className="text-sm md:text-base text-white/80">{footerText}</p>
               {footerLink && (
                 <a
                   href={footerLink.href}
@@ -176,6 +223,54 @@ const ContactParallaxCard = ({
               )}
             </div>
           </motion.div>
+
+          {contactDetails && contactDetails.length > 0 && (
+            <motion.div
+              initial={reduceMotion ? false : { opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={reduceMotion ? { duration: 0 } : { duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              className="w-full lg:w-[40%] flex flex-col gap-5 text-white"
+            >
+              {contactTagline && (
+                <span className="font-mono text-xs uppercase tracking-[0.16em] text-accent">
+                  {contactTagline}
+                </span>
+              )}
+              {contactHeading && (
+                <h3 className="text-2xl md:text-4xl font-semibold leading-tight text-balance">
+                  {contactHeading}
+                </h3>
+              )}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3 pt-2">
+                {contactDetails.map((item) => {
+                  const content = (
+                    <div className="flex flex-col gap-1 rounded-[var(--radius)] border border-white/15 bg-black/35 backdrop-blur-md px-5 py-4 transition-colors hover:border-accent/60">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-white/60">
+                        {item.label}
+                      </span>
+                      <span className="text-base md:text-lg text-white break-all sm:break-normal">
+                        {item.value}
+                      </span>
+                    </div>
+                  );
+                  return item.href ? (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noopener noreferrer" : undefined}
+                      className="block"
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div key={item.label}>{content}</div>
+                  );
+                })}
+              </div>
+            </motion.div>
+          )}
         </div>
       </div>
     </section>

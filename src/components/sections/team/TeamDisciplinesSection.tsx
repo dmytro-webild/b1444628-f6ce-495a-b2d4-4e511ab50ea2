@@ -3,6 +3,7 @@ import AppearOnScroll from "@/components/animation/AppearOnScroll";
 import WordByWordReveal from "@/components/animation/WordByWordReveal";
 import ParallaxImage from "@/components/animation/ParallaxImage";
 import PointerTilt from "@/components/kit/PointerTilt";
+import Media from "@/components/kit/Media";
 import { usePointer } from "@/components/kit/usePointer";
 
 export type TeamDiscipline = {
@@ -11,6 +12,10 @@ export type TeamDiscipline = {
   description: string;
   imageSrc: string;
   imageAlt: string;
+  imageFit?: "cover" | "contain";
+  imageClassName?: string;
+  imageBgClass?: string;
+  trimBottom?: boolean;
 };
 
 type TeamDisciplinesSectionProps = {
@@ -31,13 +36,25 @@ function TeamCard({ item, index }: { item: TeamDiscipline; index: number }) {
       <div ref={cardRef} className="h-full">
         <PointerTilt pointer={pointer} depth={0.45} className="h-full">
           <article className="group flex flex-col gap-4 h-full rounded-[var(--radius)] border border-foreground/8 bg-card p-4 transition-colors duration-300 hover:border-accent/50">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[calc(var(--radius)-4px)] bg-secondary">
+            <div className={`relative aspect-[4/3] w-full overflow-hidden rounded-[calc(var(--radius)-4px)] ${item.imageBgClass ?? "bg-secondary"}`}>
               <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.03]">
-                <ParallaxImage
-                  src={item.imageSrc}
-                  alt={item.imageAlt}
-                  drift={8}
-                />
+                {item.imageFit === "contain" ? (
+                  <Media
+                    src={item.imageSrc}
+                    alt={item.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    style={item.trimBottom ? { clipPath: "inset(0 0 4.5% 0)" } : undefined}
+                    className={`h-full w-full object-contain p-2 ${item.imageClassName ?? ""}`}
+                  />
+                ) : (
+                  <ParallaxImage
+                    src={item.imageSrc}
+                    alt={item.imageAlt}
+                    drift={8}
+                    className={item.imageClassName}
+                  />
+                )}
               </div>
             </div>
             <div className="flex flex-col gap-2 px-1 pb-2 flex-1">
