@@ -128,7 +128,7 @@ export default function HomePage() {
       <div id="hero" data-webild-section="HeroVideoScroll" data-webild-section-id="HeroVideoScroll-1" data-section="hero">
         <HeroVideoScroll
           textAnimation="fade"
-          videoSrc="video://precision engineering robotics laboratory dark architectural minimal"
+          videoSrc="https://videos.pexels.com/video-files/32386521/13814789_1280_720_100fps.mp4"
           tag="Cefabex Innovations"
           title="Engineering Ideas Into Real-World Impact."
           description="Cefabex Innovations is an innovation-driven company focused on practical solutions, applied engineering, and purposeful technology."
