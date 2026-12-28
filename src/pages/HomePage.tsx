@@ -1,7 +1,7 @@
 import HeroVideoScroll from "@/components/sections/hero/HeroVideoScroll";
 import AboutTextFill from "@/components/sections/about/AboutTextFill";
 import ParticleBento from "@/components/showcase/ParticleBento";
-import FeaturesMediaColumns from "@/components/sections/features/FeaturesMediaColumns";
+import StackingCardsIntro from "@/components/showcase/StackingCardsIntro";
 import ExpandingQuoteCards from "@/components/showcase/ExpandingQuoteCards";
 import StackingCards3D from "@/components/showcase/StackingCards3D";
 import TeamDisciplinesSection from "@/components/sections/team/TeamDisciplinesSection";
@@ -64,29 +64,29 @@ const PROJECT_ITEMS = [
   {
     title: "Modular Sensor Node",
     description: "A compact field-ready hardware architecture designed for flexible environmental monitoring, low-power operation, and straightforward maintenance.",
-    imageSrc: "https://img.b2bpic.net/free-photo/technology-background-texture_23-2148105520.jpg",
-    imageAlt: "Technology background texture",
+    imageSrc: "https://img.b2bpic.net/free-photo/mainframe-devices-racks-room-with-big-data-cyber-internet-content-neon-light-cloud-computing-server-cabinet-modern-communication-storage-hardware-system_90220-1386.jpg",
+    imageAlt: "Mainframe devices on racks in room with big data cyber internet content Neon light cloud computing server cabinet modern",
     tone: "card" as const,
   },
   {
     title: "Automated Inspection Cell",
     description: "A vision-guided mechanical fixture and control interface engineered to streamline repeatable component checks and quality verification.",
-    imageSrc: "https://img.b2bpic.net/free-photo/japanese-subway-train-system-passenger-information-display-screen_23-2148954824.jpg",
-    imageAlt: "Japanese subway train system passenger information display screen",
+    imageSrc: "https://img.b2bpic.net/free-photo/detailed-view-computer-circuit-board_23-2147922275.jpg",
+    imageAlt: "Detailed view of a computer circuit board",
     tone: "secondary" as const,
   },
   {
     title: "Unified Operations Console",
     description: "Purpose-built monitoring software translating distributed hardware signals into clear diagnostics, status logs, and operational oversight.",
-    imageSrc: "https://img.b2bpic.net/free-photo/empty-business-workplace-equipped-with-modern-tech-tools-serve-enterprise_482257-125151.jpg",
-    imageAlt: "Empty business workplace equipped with modern tech tools to serve an enterprise",
+    imageSrc: "https://img.b2bpic.net/free-photo/safety-measures-stickers-assembly-lines-operated-by-heavy-machinery-render_482257-78158.jpg",
+    imageAlt: "Safety measures stickers on assembly lines operated by heavy machinery render",
     tone: "deep" as const,
   },
   {
     title: "Precision Enclosure System",
     description: "A manufacturable CAD-driven housing combining thermal management, clean service access, and durable industrial finishes.",
-    imageSrc: "https://img.b2bpic.net/free-photo/designers-team-working-3d-model_23-2149371852.jpg",
-    imageAlt: "Designers team working on 3d model",
+    imageSrc: "https://img.b2bpic.net/free-photo/analyst-monitoring-data-screen_23-2152001538.jpg",
+    imageAlt: "Analyst monitoring data on screen",
     tone: "muted" as const,
   },
 ];
@@ -96,29 +96,29 @@ const TEAM_ITEMS = [
     role: "Mechanical & Product",
     title: "Systems & CAD Engineering",
     description: "Translates functional requirements into structured assemblies, physical prototypes, and manufacturable product designs.",
-    imageSrc: "https://img.b2bpic.net/free-photo/close-up-blueprints-renewable-energy-project_23-2148890097.jpg",
-    imageAlt: "Close up blueprints for renewable energy project",
+    imageSrc: "https://img.b2bpic.net/free-photo/technology-background-texture_23-2148105521.jpg",
+    imageAlt: "Technology background texture",
   },
   {
     role: "Hardware & Firmware",
     title: "Electrical & Embedded Team",
     description: "Develops sensing architectures, circuit integration, embedded logic, and structured hardware validation workflows.",
-    imageSrc: "https://img.b2bpic.net/free-photo/female-technician-with-computer-motherboard_23-2148816428.jpg",
-    imageAlt: "Female technician with computer motherboard",
+    imageSrc: "https://img.b2bpic.net/free-photo/solar-panels-factory-shareholders-doing-competitor-analysis-looking-files_482257-126909.jpg",
+    imageAlt: "Solar panels factory shareholders doing competitor analysis looking over files",
   },
   {
     role: "Software & Platforms",
     title: "Digital Engineering Team",
     description: "Builds dependable web interfaces, device connectivity layers, and tailored tools that make complex systems clear to operate.",
-    imageSrc: "https://img.b2bpic.net/free-photo/focused-men-using-computers_23-2147785032.jpg",
-    imageAlt: "Focused men using computers",
+    imageSrc: "https://img.b2bpic.net/free-photo/staff-members-photovoltaics-factory-reviewing-system-logs_482257-117827.jpg",
+    imageAlt: "Staff members in photovoltaics factory reviewing system logs",
   },
   {
     role: "Coordination & Delivery",
     title: "Strategy & Collaboration",
     description: "Guides technical scoping, milestone planning, and cross-disciplinary communication from first conversation to handover.",
-    imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-people-discussing-traveling_23-2149080795.jpg",
-    imageAlt: "Medium shot people discussing traveling",
+    imageSrc: "https://img.b2bpic.net/free-photo/creative-people-sitting-table-boardroom_171337-5926.jpg",
+    imageAlt: "Creative people sitting at table in boardroom",
   },
 ];
 
@@ -128,7 +128,7 @@ export default function HomePage() {
       <div id="hero" data-webild-section="HeroVideoScroll" data-webild-section-id="HeroVideoScroll-1" data-section="hero">
         <HeroVideoScroll
           textAnimation="slide-up"
-          videoSrc="video://modern glass architecture building aerial"
+          videoSrc="https://videos.pexels.com/video-files/6561920/6561920-hd_1280_720_25fps.mp4"
           posterSrc="https://img.b2bpic.net/free-photo/technicians-work-together-evaluate-solar-cell-technology-clean-energy-device_482257-130589.jpg"
           tag="Cefabex Innovations"
           title="Engineering Ideas Into Real-World Impact."
@@ -154,8 +154,8 @@ export default function HomePage() {
             text: "Our Expertise",
             href: "#expertise"
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/technicians-work-together-evaluate-solar-cell-technology-clean-energy-device_482257-130589.jpg"
-          imageAlt="Technicians work together to evaluate solar cell technology clean energy device"
+          imageSrc="https://img.b2bpic.net/free-photo/corporate-modern-business-people_23-2147704558.jpg"
+          imageAlt="Corporate modern business people"
         />
       </div>
 
@@ -172,48 +172,55 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="solutions" data-webild-section="FeaturesMediaColumns" data-webild-section-id="FeaturesMediaColumns-1" data-section="solutions">
-        <FeaturesMediaColumns
+      <div id="solutions" data-webild-section="StackingCardsIntro" data-webild-section-id="StackingCardsIntro-1" data-section="solutions">
+        <StackingCardsIntro
           textAnimation="slide-up"
           tag="Innovation & Solutions"
           title="Solutions Built to Perform"
           description="From early concept exploration to functional deployment, our engineering solutions address practical challenges with precision and clarity."
+          ariaLabel="Innovation and solutions"
           items={[
             {
+              number: "01",
               title: "Smart Industrial Systems",
               description: "Integrated monitoring, control, and instrumentation designed to streamline technical workflows and improve operational visibility.",
-              imageSrc: "https://img.b2bpic.net/free-photo/steel-pipelines-cables-plant_1359-132.jpg",
-              imageAlt: "steel pipelines and cables in a plant"
+              imageSrc: "https://img.b2bpic.net/free-photo/scene-with-business-person-working-futuristic-office-job_23-2151003722.jpg",
+              imageAlt: "Scene with business person working futuristic office job"
             },
             {
+              number: "02",
               title: "Automation & Robotics",
               description: "Dependable automated assemblies and precision mechanisms engineered for repeatable motion, handling, and process support.",
               imageSrc: "https://img.b2bpic.net/free-photo/ai-powered-device-concept_23-2151924143.jpg",
               imageAlt: "Ai powered device concept"
             },
             {
+              number: "03",
               title: "Digital Engineering Platforms",
               description: "Purpose-built web tools, operational dashboards, and software workflows connecting hardware systems with intuitive user control.",
-              imageSrc: "https://img.b2bpic.net/free-photo/businessman-using-digital-tools-draft-plan-office-spaces-relocate_482257-90846.jpg",
-              imageAlt: "Businessman using digital tools to draft and plan office spaces to relocate"
+              imageSrc: "https://img.b2bpic.net/free-photo/transistors_1160-25.jpg",
+              imageAlt: "Transistors"
             },
             {
+              number: "04",
               title: "Connected IoT Architecture",
               description: "Sensor nodes, embedded firmware, and structured communication pipelines built for dependable operation across field environments.",
-              imageSrc: "https://img.b2bpic.net/free-photo/computerchip-technology-electronics-industry_93675-128223.jpg",
-              imageAlt: "Computerchip, Technology and Electronics Industry"
+              imageSrc: "https://img.b2bpic.net/free-photo/computer-dark-room-with-graphs-screen_169016-54998.jpg",
+              imageAlt: "Computer in a dark room with graphs on the screen"
             },
             {
+              number: "05",
               title: "Rapid Prototyping & R&D",
               description: "Functional proof-of-concept builds, CAD validation, and iterative lab testing to verify feasibility before full production.",
-              imageSrc: "https://img.b2bpic.net/free-photo/designer-using-3d-printer_23-2150942011.jpg",
-              imageAlt: "Designer using a 3d printer"
+              imageSrc: "https://img.b2bpic.net/free-photo/smartwatch-with-message-icons-world-map_1134-386.jpg",
+              imageAlt: "Smartwatch with message icons and a world map"
             },
             {
+              number: "06",
               title: "Sustainable Engineering",
               description: "Resource-conscious designs prioritizing energy efficiency, repairability, and durable material choices for lasting value.",
-              imageSrc: "https://img.b2bpic.net/free-photo/close-up-perforated-fabric_23-2149894504.jpg",
-              imageAlt: "Close up on perforated fabric"
+              imageSrc: "https://img.b2bpic.net/free-photo/d-printing-progress_93675-131834.jpg",
+              imageAlt: "D printing in progress"
             }
           ]}
         />
@@ -277,7 +284,7 @@ export default function HomePage() {
       <div id="contact" data-webild-section="ContactParallaxCard" data-webild-section-id="ContactParallaxCard-1" data-section="contact">
         <ContactParallaxCard
           title="Business Collaboration Enquiry"
-          videoSrc="video://modern corporate skyscrapers glass facade"
+          videoSrc="https://videos.pexels.com/video-files/6561920/6561920-hd_1280_720_25fps.mp4"
           posterSrc="https://img.b2bpic.net/free-photo/detail-shot-skyscrapers_1359-546.jpg"
           imageAlt="Modern corporate skyscrapers glass facade"
           inputs={[
