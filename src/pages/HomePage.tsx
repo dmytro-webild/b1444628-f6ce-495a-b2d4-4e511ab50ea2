@@ -128,7 +128,7 @@ export default function HomePage() {
       <div id="hero" data-webild-section="HeroVideoScroll" data-webild-section-id="HeroVideoScroll-1" data-section="hero">
         <HeroVideoScroll
           textAnimation="slide-up"
-          videoSrc="video://modern glass architecture building aerial"
+          videoSrc="https://videos.pexels.com/video-files/6561920/6561920-hd_1280_720_25fps.mp4"
           posterSrc="https://img.b2bpic.net/free-photo/technicians-work-together-evaluate-solar-cell-technology-clean-energy-device_482257-130589.jpg"
           tag="Cefabex Innovations"
           title="Engineering Ideas Into Real-World Impact."
@@ -284,7 +284,7 @@ export default function HomePage() {
       <div id="contact" data-webild-section="ContactParallaxCard" data-webild-section-id="ContactParallaxCard-1" data-section="contact">
         <ContactParallaxCard
           title="Business Collaboration Enquiry"
-          videoSrc="video://modern corporate skyscrapers glass facade"
+          videoSrc="https://videos.pexels.com/video-files/6561920/6561920-hd_1280_720_25fps.mp4"
           posterSrc="https://img.b2bpic.net/free-photo/detail-shot-skyscrapers_1359-546.jpg"
           imageAlt="Modern corporate skyscrapers glass facade"
           inputs={[
