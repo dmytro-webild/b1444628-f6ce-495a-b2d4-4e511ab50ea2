@@ -129,7 +129,7 @@ export default function HomePage() {
         <HeroVideoScroll
           textAnimation="slide-up"
           videoSrc="video://modern glass architecture building aerial"
-          posterSrc="photo://modern glass architecture building aerial"
+          posterSrc="https://img.b2bpic.net/free-photo/technicians-work-together-evaluate-solar-cell-technology-clean-energy-device_482257-130589.jpg"
           tag="Cefabex Innovations"
           title="Engineering Ideas Into Real-World Impact."
           description="Cefabex Innovations is an innovation-driven company focused on practical solutions, applied engineering, and purposeful technology."
