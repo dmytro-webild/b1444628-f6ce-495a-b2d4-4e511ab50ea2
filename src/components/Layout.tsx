@@ -1,10 +1,23 @@
 import { Outlet } from "react-router-dom";
+import { motion, useScroll, useSpring } from "motion/react";
 import NavbarFullscreenStatic from "@/components/navbars/NavbarFullscreenStatic";
 import FooterBasic from "@/components/sections/footer/FooterBasic";
 
 export default function Layout() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground">
+      <motion.div
+        aria-hidden="true"
+        style={{ scaleX }}
+        className="fixed inset-x-0 top-0 z-1002 h-[2px] origin-left bg-accent pointer-events-none"
+      />
       <header data-webild-section="Header">
         <NavbarFullscreenStatic
           logo="CEFABEX"

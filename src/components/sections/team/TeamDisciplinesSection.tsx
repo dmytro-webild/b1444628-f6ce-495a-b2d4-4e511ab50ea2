@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
 import WordByWordReveal from "@/components/animation/WordByWordReveal";
-import Media from "@/components/kit/Media";
+import ParallaxImage from "@/components/animation/ParallaxImage";
 import PointerTilt from "@/components/kit/PointerTilt";
 import { usePointer } from "@/components/kit/usePointer";
 
@@ -32,13 +32,13 @@ function TeamCard({ item, index }: { item: TeamDiscipline; index: number }) {
         <PointerTilt pointer={pointer} depth={0.45} className="h-full">
           <article className="group flex flex-col gap-4 h-full rounded-[var(--radius)] border border-foreground/8 bg-card p-4 transition-colors duration-300 hover:border-accent/50">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[calc(var(--radius)-4px)] bg-secondary">
-              <Media
-                src={item.imageSrc}
-                alt={item.imageAlt}
-                loading="lazy"
-                decoding="async"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-              />
+              <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+                <ParallaxImage
+                  src={item.imageSrc}
+                  alt={item.imageAlt}
+                  drift={8}
+                />
+              </div>
             </div>
             <div className="flex flex-col gap-2 px-1 pb-2 flex-1">
               <p className="text-xs font-mono tracking-[0.04em] uppercase text-foreground/60">

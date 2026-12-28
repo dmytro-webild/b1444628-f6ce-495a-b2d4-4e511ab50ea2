@@ -92,7 +92,13 @@ const StackingCards3D = ({ items, tag, title, primaryButton, secondaryButton, la
   return (
     <section aria-label={ariaLabel ?? title ?? "Highlights"} className={cn("stacking-cards-3d relative w-full px-6 py-20", className)}>
       {hasHeader && (
-        <div className="mx-auto mb-8 flex w-full max-w-6xl flex-col gap-5 md:mb-10 md:flex-row md:items-end md:justify-between md:gap-12">
+        <motion.div
+          initial={reduce ? false : { opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={reduce ? { duration: 0 } : { duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          className="mx-auto mb-8 flex w-full max-w-6xl flex-col gap-5 md:mb-10 md:flex-row md:items-end md:justify-between md:gap-12"
+        >
           <div className="flex flex-col gap-3">
             {tag && (
               <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
@@ -115,7 +121,7 @@ const StackingCards3D = ({ items, tag, title, primaryButton, secondaryButton, la
               )}
             </div>
           )}
-        </div>
+        </motion.div>
       )}
       <div
         ref={stackRef}

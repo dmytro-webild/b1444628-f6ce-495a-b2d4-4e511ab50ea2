@@ -55,10 +55,12 @@ const FooterBasic = ({
 
           <div className="w-full h-px bg-foreground/20" />
 
-          <div className="w-full flex items-center justify-between pt-5">
-            <span className="text-sm opacity-50">{leftText}</span>
-            <span className="text-sm opacity-50">{rightText}</span>
-          </div>
+          <AppearOnScroll variant="fade" delay={0.1}>
+            <div className="w-full flex items-center justify-between pt-5">
+              <span className="text-sm opacity-50">{leftText}</span>
+              <span className="text-sm opacity-50">{rightText}</span>
+            </div>
+          </AppearOnScroll>
         </div>
       </div>
     </footer>
