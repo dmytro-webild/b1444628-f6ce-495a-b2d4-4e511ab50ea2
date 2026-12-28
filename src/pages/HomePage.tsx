@@ -264,6 +264,9 @@ export default function HomePage() {
         data-section="hero"
       >
         <HeroVideoScroll
+          videoSrc="video://modern creative tech team working on laptops in office"
+          scrollLength="300vh"
+          walkthroughTitles={["BUILD", "REACH", "GROW"]}
           textAnimation="slide-up"
           logoSrc={CEFABEX_MEDIA.logo.src}
           logoAlt={CEFABEX_MEDIA.logo.alt}
