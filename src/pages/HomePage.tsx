@@ -64,29 +64,29 @@ const PROJECT_ITEMS = [
   {
     title: "Modular Sensor Node",
     description: "A compact field-ready hardware architecture designed for flexible environmental monitoring, low-power operation, and straightforward maintenance.",
-    imageSrc: "photo://electronic circuit board sensor module macro warm studio lighting",
-    imageAlt: "Close-up of a modular electronic sensor circuit board",
+    imageSrc: "https://img.b2bpic.net/free-photo/technology-background-texture_23-2148105520.jpg",
+    imageAlt: "Technology background texture",
     tone: "card" as const,
   },
   {
     title: "Automated Inspection Cell",
     description: "A vision-guided mechanical fixture and control interface engineered to streamline repeatable component checks and quality verification.",
-    imageSrc: "photo://precision robotic arm automated inspection laboratory warm neutral lighting",
-    imageAlt: "Precision robotic arm operating in an automated inspection workspace",
+    imageSrc: "https://storage.googleapis.com/webild/default/templates/luxury-real-estate/statement-1600.webp",
+    imageAlt: "precision robotic arm automated inspection laboratory warm neutral lighting",
     tone: "secondary" as const,
   },
   {
     title: "Unified Operations Console",
     description: "Purpose-built monitoring software translating distributed hardware signals into clear diagnostics, status logs, and operational oversight.",
-    imageSrc: "photo://modern minimal engineering workstation monitor dashboard warm office",
-    imageAlt: "Minimal engineering workstation displaying system monitoring software",
+    imageSrc: "https://img.b2bpic.net/free-photo/empty-business-workplace-equipped-with-modern-tech-tools-serve-enterprise_482257-125151.jpg",
+    imageAlt: "Empty business workplace equipped with modern tech tools to serve an enterprise",
     tone: "deep" as const,
   },
   {
     title: "Precision Enclosure System",
     description: "A manufacturable CAD-driven housing combining thermal management, clean service access, and durable industrial finishes.",
-    imageSrc: "photo://cnc machined brushed aluminum mechanical prototype minimal studio",
-    imageAlt: "Precision-machined aluminum mechanical enclosure prototype",
+    imageSrc: "https://img.b2bpic.net/free-photo/designers-team-working-3d-model_23-2149371852.jpg",
+    imageAlt: "Designers team working on 3d model",
     tone: "muted" as const,
   },
 ];
@@ -96,29 +96,29 @@ const TEAM_ITEMS = [
     role: "Mechanical & Product",
     title: "Systems & CAD Engineering",
     description: "Translates functional requirements into structured assemblies, physical prototypes, and manufacturable product designs.",
-    imageSrc: "photo://mechanical engineer sketching cad design modern bright studio",
-    imageAlt: "Mechanical engineering workspace with product design drawings and models",
+    imageSrc: "https://img.b2bpic.net/free-photo/close-up-blueprints-renewable-energy-project_23-2148890097.jpg",
+    imageAlt: "Close up blueprints for renewable energy project",
   },
   {
     role: "Hardware & Firmware",
     title: "Electrical & Embedded Team",
     description: "Develops sensing architectures, circuit integration, embedded logic, and structured hardware validation workflows.",
-    imageSrc: "photo://electronics engineer testing circuit board oscilloscope laboratory",
-    imageAlt: "Electronics engineer testing a circuit board in a modern laboratory",
+    imageSrc: "https://img.b2bpic.net/free-photo/female-technician-with-computer-motherboard_23-2148816428.jpg",
+    imageAlt: "Female technician with computer motherboard",
   },
   {
     role: "Software & Platforms",
     title: "Digital Engineering Team",
     description: "Builds dependable web interfaces, device connectivity layers, and tailored tools that make complex systems clear to operate.",
-    imageSrc: "photo://software engineers collaborating desk minimal architectural studio",
-    imageAlt: "Software engineers collaborating at a minimalist studio desk",
+    imageSrc: "https://img.b2bpic.net/free-photo/focused-men-using-computers_23-2147785032.jpg",
+    imageAlt: "Focused men using computers",
   },
   {
     role: "Coordination & Delivery",
     title: "Strategy & Collaboration",
     description: "Guides technical scoping, milestone planning, and cross-disciplinary communication from first conversation to handover.",
-    imageSrc: "photo://technology team planning meeting wooden table warm natural light",
-    imageAlt: "Technology team discussing project plans around a wooden table",
+    imageSrc: "https://img.b2bpic.net/free-photo/medium-shot-people-discussing-traveling_23-2149080795.jpg",
+    imageAlt: "Medium shot people discussing traveling",
   },
 ];
 
@@ -153,8 +153,8 @@ export default function HomePage() {
             text: "Our Expertise",
             href: "#expertise"
           }}
-          imageSrc="photo://engineers collaborating industrial design studio warm natural light"
-          imageAlt="Engineers collaborating inside a modern industrial design studio"
+          imageSrc="https://img.b2bpic.net/free-photo/technicians-work-together-evaluate-solar-cell-technology-clean-energy-device_482257-130589.jpg"
+          imageAlt="Technicians work together to evaluate solar cell technology clean energy device"
         />
       </div>
 
@@ -181,38 +181,38 @@ export default function HomePage() {
             {
               title: "Smart Industrial Systems",
               description: "Integrated monitoring, control, and instrumentation designed to streamline technical workflows and improve operational visibility.",
-              imageSrc: "photo://modern automated industrial control system clean architectural lighting",
-              imageAlt: "Modern smart industrial control system"
+              imageSrc: "https://img.b2bpic.net/free-photo/steel-pipelines-cables-plant_1359-132.jpg",
+              imageAlt: "steel pipelines and cables in a plant"
             },
             {
               title: "Automation & Robotics",
               description: "Dependable automated assemblies and precision mechanisms engineered for repeatable motion, handling, and process support.",
-              imageSrc: "photo://minimal white robotic arm precision engineering studio",
-              imageAlt: "Precision robotic arm in a clean engineering studio"
+              imageSrc: "https://img.b2bpic.net/free-photo/ai-powered-device-concept_23-2151924143.jpg",
+              imageAlt: "Ai powered device concept"
             },
             {
               title: "Digital Engineering Platforms",
               description: "Purpose-built web tools, operational dashboards, and software workflows connecting hardware systems with intuitive user control.",
-              imageSrc: "photo://minimal laptop interface design architecture warm wooden desk",
-              imageAlt: "Minimal digital engineering platform interface on a laptop"
+              imageSrc: "https://img.b2bpic.net/free-photo/businessman-using-digital-tools-draft-plan-office-spaces-relocate_482257-90846.jpg",
+              imageAlt: "Businessman using digital tools to draft and plan office spaces to relocate"
             },
             {
               title: "Connected IoT Architecture",
               description: "Sensor nodes, embedded firmware, and structured communication pipelines built for dependable operation across field environments.",
-              imageSrc: "photo://microchip processor hardware macro neutral warm lighting",
-              imageAlt: "Close-up of connected hardware microchip architecture"
+              imageSrc: "https://img.b2bpic.net/free-photo/computerchip-technology-electronics-industry_93675-128223.jpg",
+              imageAlt: "Computerchip, Technology and Electronics Industry"
             },
             {
               title: "Rapid Prototyping & R&D",
               description: "Functional proof-of-concept builds, CAD validation, and iterative lab testing to verify feasibility before full production.",
-              imageSrc: "photo://3d printing rapid prototype engineering workshop warm light",
-              imageAlt: "Rapid prototyping equipment inside an engineering workshop"
+              imageSrc: "https://img.b2bpic.net/free-photo/designer-using-3d-printer_23-2150942011.jpg",
+              imageAlt: "Designer using a 3d printer"
             },
             {
               title: "Sustainable Engineering",
               description: "Resource-conscious designs prioritizing energy efficiency, repairability, and durable material choices for lasting value.",
-              imageSrc: "photo://clean solar engineering material texture warm architectural light",
-              imageAlt: "Sustainable engineering materials under warm architectural light"
+              imageSrc: "https://img.b2bpic.net/free-photo/close-up-perforated-fabric_23-2149894504.jpg",
+              imageAlt: "Close up on perforated fabric"
             }
           ]}
         />
@@ -276,8 +276,8 @@ export default function HomePage() {
       <div id="contact" data-webild-section="ContactParallaxCard" data-webild-section-id="ContactParallaxCard-1" data-section="contact">
         <ContactParallaxCard
           title="Business Collaboration Enquiry"
-          imageSrc="photo://minimal architectural glass technology building warm sunset light"
-          imageAlt="Modern glass technology office building in warm evening light"
+          imageSrc="https://img.b2bpic.net/free-photo/detail-shot-skyscrapers_1359-546.jpg"
+          imageAlt="detail shot of skyscrapers"
           inputs={[
             {
               name: "name",
