@@ -13,6 +13,8 @@ type AboutTextFillProps = {
   secondaryButton?: { text: string; href: string };
   textAnimation: "slide-up" | "fade-blur" | "fade";
   imageAlt?: string;
+  imageClassName?: string;
+  mediaAspectClass?: string;
 } & ({ imageSrc: string; videoSrc?: never } | { videoSrc: string; imageSrc?: never });
 
 const AboutTextFill = ({
@@ -23,6 +25,8 @@ const AboutTextFill = ({
   secondaryButton,
   imageSrc,
   imageAlt = "",
+  imageClassName,
+  mediaAspectClass = "aspect-[4/3] md:aspect-[16/10]",
   videoSrc,
   textAnimation,
 }: AboutTextFillProps) => {
@@ -75,9 +79,9 @@ const AboutTextFill = ({
         <motion.div
           ref={mediaRef}
           style={reduceMotion ? undefined : { scale: mediaScale, y: mediaY }}
-          className="relative overflow-hidden rounded aspect-square md:aspect-video will-change-transform"
+          className={`relative overflow-hidden rounded-[var(--radius)] border border-foreground/10 bg-secondary ${mediaAspectClass} will-change-transform`}
         >
-          <ParallaxImage src={imageSrc} videoSrc={videoSrc} alt={imageAlt} drift={10} />
+          <ParallaxImage src={imageSrc} videoSrc={videoSrc} alt={imageAlt} drift={10} className={imageClassName} />
         </motion.div>
       </div>
     </section>

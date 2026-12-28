@@ -10,7 +10,16 @@ import "./stackingCards3d.css";
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 type Tone = "card" | "secondary" | "muted" | "tint" | "deep";
-type StackItem = { title: string; description?: string; imageSrc: string; imageAlt?: string; tone?: Tone };
+type StackItem = {
+  title: string;
+  description?: string;
+  imageSrc: string;
+  imageAlt?: string;
+  tone?: Tone;
+  imageClassName?: string;
+  mediaBgClass?: string;
+  trimBottom?: boolean;
+};
 type Action = { text: string; href: string };
 
 type StackingCards3DProps = {
@@ -63,8 +72,16 @@ const Card = ({ item, index, total, layout, progress, scrubbed }: CardProps) => 
               {item.description && <p className="max-w-[26em] text-pretty text-sm md:text-base 2xl:text-lg leading-snug opacity-75">{item.description}</p>}
             </div>
           </div>
-          <div className="relative min-h-0 flex-1 overflow-hidden rounded-[var(--radius)] bg-black/5 md:h-full">
-            <Media src={item.imageSrc} alt={item.imageAlt ?? item.title} loading={index < 2 ? "eager" : "lazy"} decoding="async" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
+          <div className={cn("relative min-h-0 flex-1 overflow-hidden rounded-[var(--radius)] md:h-full", item.mediaBgClass ?? "bg-black/5")}>
+            <Media
+              src={item.imageSrc}
+              alt={item.imageAlt ?? item.title}
+              loading={index < 2 ? "eager" : "lazy"}
+              decoding="async"
+              draggable={false}
+              style={item.trimBottom ? { clipPath: "inset(0 0 4.5% 0)" } : undefined}
+              className={cn("absolute inset-0 h-full w-full", item.imageClassName ?? "object-cover")}
+            />
           </div>
         </div>
       ) : (

@@ -4,11 +4,14 @@ import { useState, useEffect } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
+import Media from "@/components/kit/Media";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
 interface NavbarFullscreenStaticProps {
   logo?: string;
+  logoImageSrc?: string;
+  logoImageAlt?: string;
   navItems?: { name: string; href: string }[];
   ctaButton?: { text: string; href: string };
 }
@@ -41,7 +44,13 @@ const DEFAULT_NAV_ITEMS = [
 ];
 const DEFAULT_CTA = { text: "Get started", href: "#contact" };
 
-const NavbarFullscreenStatic = ({ logo = "Studio", navItems = DEFAULT_NAV_ITEMS, ctaButton = DEFAULT_CTA }: NavbarFullscreenStaticProps) => {
+const NavbarFullscreenStatic = ({
+  logo = "Studio",
+  logoImageSrc,
+  logoImageAlt = "Brand logo",
+  navItems = DEFAULT_NAV_ITEMS,
+  ctaButton = DEFAULT_CTA,
+}: NavbarFullscreenStaticProps) => {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -65,16 +74,34 @@ const NavbarFullscreenStatic = ({ logo = "Studio", navItems = DEFAULT_NAV_ITEMS,
 
   return (
     <nav data-section="navbar" className="absolute inset-0 z-1000 pointer-events-none">
-      <div className="absolute z-10 top-5 left-1/2 -translate-x-1/2 flex items-center justify-between w-full max-w-6xl px-6 pointer-events-auto">
+      <div className="absolute z-10 top-5 left-1/2 -translate-x-1/2 flex items-center justify-between gap-2 w-full max-w-6xl px-4 sm:px-6 pointer-events-auto">
         <a
           href="/"
-          className={cn("text-xl font-medium", menuOpen ? "text-background" : "text-white")}
+          className={cn(
+            "inline-flex items-center gap-2.5 text-lg sm:text-xl font-medium shrink-0",
+            menuOpen ? "text-background" : "text-white"
+          )}
         >
-          {logo}
+          {logoImageSrc && (
+            <span className="flex h-9 w-11 items-center justify-center rounded-lg bg-white p-1 shadow-sm shrink-0">
+              <Media
+                src={logoImageSrc}
+                alt={logoImageAlt}
+                style={{ clipPath: "inset(0 0 4.5% 0)" }}
+                className="h-full w-full object-contain"
+              />
+            </span>
+          )}
+          <span className="tracking-tight">{logo}</span>
         </a>
 
-        <div className="flex items-center gap-2 xl:gap-3 2xl:gap-4">
-          <a href={ctaButton.href} className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-primary bg-primary text-primary-foreground">{ctaButton.text}</a>
+        <div className="flex items-center gap-2 xl:gap-3 2xl:gap-4 shrink-0">
+          <a
+            href={ctaButton.href}
+            className="flex items-center justify-center h-10 px-4 sm:px-6 text-xs sm:text-sm rounded-lg cursor-pointer btn-primary bg-primary text-primary-foreground whitespace-nowrap"
+          >
+            {ctaButton.text}
+          </a>
 
           <button
             type="button"

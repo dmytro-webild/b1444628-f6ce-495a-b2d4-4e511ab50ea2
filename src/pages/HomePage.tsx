@@ -1,3 +1,5 @@
+import { Instagram, Phone } from "lucide-react";
+import Media from "@/components/kit/Media";
 import HeroVideoScroll from "@/components/sections/hero/HeroVideoScroll";
 import AboutTextFill from "@/components/sections/about/AboutTextFill";
 import ParticleBento from "@/components/showcase/ParticleBento";
@@ -6,333 +8,629 @@ import ExpandingQuoteCards from "@/components/showcase/ExpandingQuoteCards";
 import StackingCards3D from "@/components/showcase/StackingCards3D";
 import TeamDisciplinesSection from "@/components/sections/team/TeamDisciplinesSection";
 import ContactParallaxCard from "@/components/sections/contact/ContactParallaxCard";
+import ContactStrip from "@/components/sections/contact/ContactStrip";
+import ProjectsMarqueeList from "@/components/sections/projects/ProjectsMarqueeList";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
 import WordByWordReveal from "@/components/animation/WordByWordReveal";
+import { CEFABEX_ACHIEVEMENTS, CEFABEX_INFO, CEFABEX_MEDIA } from "@/data/cefabex";
 
 const EXPERTISE_ITEMS = [
   {
-    title: "Product & Systems Engineering",
-    tags: ["Architecture", "Prototyping", "Validation"],
+    title: "Website Development",
+    tags: ["Responsive", "Custom Build"],
     shape: "screen" as const,
   },
   {
-    title: "Software & Automation",
-    tags: ["Custom Platforms", "Control Logic"],
+    title: "App Development",
+    tags: ["Mobile Apps", "Web Apps"],
     shape: "code" as const,
   },
   {
-    title: "Industrial Design",
-    tags: ["CAD Modeling", "Ergonomics"],
+    title: "IoT & AI Solutions",
+    tags: ["Prototypes", "Smart Systems"],
+    shape: "globe" as const,
+  },
+  {
+    title: "Marketing & Branding",
+    tags: ["Identity", "Digital Reach"],
     shape: "pen" as const,
   },
   {
-    title: "Data & Analytics Systems",
-    tags: ["Monitoring", "Optimization"],
+    title: "IEEE Project Support",
+    tags: ["Guidance", "Documentation"],
     shape: "chart" as const,
   },
   {
-    title: "Connected Solutions",
-    tags: ["IoT Integration", "Scalability"],
-    shape: "globe" as const,
-  },
-];
-
-const INDUSTRY_ITEMS = [
-  {
-    tag: "Manufacturing",
-    title: "Process automation, custom tooling, and intelligent shop-floor workflows designed for dependable everyday production.",
-    description: "Industrial Production",
-  },
-  {
-    tag: "Energy & Mobility",
-    title: "Monitoring hardware, efficient systems architecture, and field-ready engineering built to support resilient operations.",
-    description: "Infrastructure & Transit",
-  },
-  {
-    tag: "Healthcare Tech",
-    title: "Precision instrumentation, thoughtful enclosures, and clear human-centered interfaces for technical environments.",
-    description: "Medical & Lab Systems",
-  },
-  {
-    tag: "Smart Infrastructure",
-    title: "Connected sensing networks, unified control dashboards, and resource-conscious designs for modern facilities.",
-    description: "Facility & Urban Systems",
-  },
-];
-
-const PROJECT_ITEMS = [
-  {
-    title: "Modular Sensor Node",
-    description: "A compact field-ready hardware architecture designed for flexible environmental monitoring, low-power operation, and straightforward maintenance.",
-    imageSrc: "https://img.b2bpic.net/free-photo/mainframe-devices-racks-room-with-big-data-cyber-internet-content-neon-light-cloud-computing-server-cabinet-modern-communication-storage-hardware-system_90220-1386.jpg",
-    imageAlt: "Mainframe devices on racks in room with big data cyber internet content Neon light cloud computing server cabinet modern",
-    tone: "card" as const,
-  },
-  {
-    title: "Automated Inspection Cell",
-    description: "A vision-guided mechanical fixture and control interface engineered to streamline repeatable component checks and quality verification.",
-    imageSrc: "https://img.b2bpic.net/free-photo/detailed-view-computer-circuit-board_23-2147922275.jpg",
-    imageAlt: "Detailed view of a computer circuit board",
-    tone: "secondary" as const,
-  },
-  {
-    title: "Unified Operations Console",
-    description: "Purpose-built monitoring software translating distributed hardware signals into clear diagnostics, status logs, and operational oversight.",
-    imageSrc: "https://img.b2bpic.net/free-photo/safety-measures-stickers-assembly-lines-operated-by-heavy-machinery-render_482257-78158.jpg",
-    imageAlt: "Safety measures stickers on assembly lines operated by heavy machinery render",
-    tone: "deep" as const,
-  },
-  {
-    title: "Precision Enclosure System",
-    description: "A manufacturable CAD-driven housing combining thermal management, clean service access, and durable industrial finishes.",
-    imageSrc: "https://img.b2bpic.net/free-photo/analyst-monitoring-data-screen_23-2152001538.jpg",
-    imageAlt: "Analyst monitoring data on screen",
-    tone: "muted" as const,
-  },
-];
-
-const TEAM_ITEMS = [
-  {
-    role: "Mechanical & Product",
-    title: "Systems & CAD Engineering",
-    description: "Translates functional requirements into structured assemblies, physical prototypes, and manufacturable product designs.",
-    imageSrc: "https://img.b2bpic.net/free-photo/technology-background-texture_23-2148105521.jpg",
-    imageAlt: "Technology background texture",
-  },
-  {
-    role: "Hardware & Firmware",
-    title: "Electrical & Embedded Team",
-    description: "Develops sensing architectures, circuit integration, embedded logic, and structured hardware validation workflows.",
-    imageSrc: "https://img.b2bpic.net/free-photo/solar-panels-factory-shareholders-doing-competitor-analysis-looking-files_482257-126909.jpg",
-    imageAlt: "Solar panels factory shareholders doing competitor analysis looking over files",
-  },
-  {
-    role: "Software & Platforms",
-    title: "Digital Engineering Team",
-    description: "Builds dependable web interfaces, device connectivity layers, and tailored tools that make complex systems clear to operate.",
-    imageSrc: "https://img.b2bpic.net/free-photo/staff-members-photovoltaics-factory-reviewing-system-logs_482257-117827.jpg",
-    imageAlt: "Staff members in photovoltaics factory reviewing system logs",
-  },
-  {
-    role: "Coordination & Delivery",
-    title: "Strategy & Collaboration",
-    description: "Guides technical scoping, milestone planning, and cross-disciplinary communication from first conversation to handover.",
-    imageSrc: "https://img.b2bpic.net/free-photo/creative-people-sitting-table-boardroom_171337-5926.jpg",
-    imageAlt: "Creative people sitting at table in boardroom",
+    title: "ATS Resume Building",
+    tags: ["Structured", "Career Ready"],
+    shape: "bag" as const,
   },
 ];
 
 const SOLUTION_ITEMS = [
   {
     number: "01",
-    title: "Smart Industrial Systems",
-    description: "Integrated monitoring, control, and instrumentation designed to streamline technical workflows and improve operational visibility.",
-    imageSrc: "https://img.b2bpic.net/free-photo/scene-with-business-person-working-futuristic-office-job_23-2151003722.jpg",
-    imageAlt: "Scene with business person working futuristic office job"
+    title: "Website Development",
+    description:
+      "Clean, responsive websites for businesses, weddings, ecommerce stores, and fashion showcases.",
+    tone: "card" as const,
   },
   {
     number: "02",
-    title: "Automation & Robotics",
-    description: "Dependable automated assemblies and precision mechanisms engineered for repeatable motion, handling, and process support.",
-    imageSrc: "https://img.b2bpic.net/free-photo/ai-powered-device-concept_23-2151924143.jpg",
-    imageAlt: "Ai powered device concept"
+    title: "App Development",
+    description:
+      "Purpose-built mobile and web applications designed for smooth usability and practical everyday workflows.",
+    tone: "secondary" as const,
   },
   {
     number: "03",
-    title: "Digital Engineering Platforms",
-    description: "Purpose-built web tools, operational dashboards, and software workflows connecting hardware systems with intuitive user control.",
-    imageSrc: "https://img.b2bpic.net/free-photo/transistors_1160-25.jpg",
-    imageAlt: "Transistors"
+    title: "IoT & AI Solutions",
+    description:
+      "Connected hardware prototypes such as IoT Rover and Smart Stick paired with practical AI-assisted ideas.",
+    tone: "deep" as const,
   },
   {
     number: "04",
-    title: "Connected IoT Architecture",
-    description: "Sensor nodes, embedded firmware, and structured communication pipelines built for dependable operation across field environments.",
-    imageSrc: "https://img.b2bpic.net/free-photo/computer-dark-room-with-graphs-screen_169016-54998.jpg",
-    imageAlt: "Computer in a dark room with graphs on the screen"
+    title: "Marketing & Branding",
+    description:
+      "Thoughtful visual branding and digital promotion crafted to help projects and businesses reach their audience.",
+    tone: "accent" as const,
   },
   {
     number: "05",
-    title: "Rapid Prototyping & R&D",
-    description: "Functional proof-of-concept builds, CAD validation, and iterative lab testing to verify feasibility before full production.",
-    imageSrc: "https://img.b2bpic.net/free-photo/smartwatch-with-message-icons-world-map_1134-386.jpg",
-    imageAlt: "Smartwatch with message icons and a world map"
+    title: "IEEE Project Support",
+    description:
+      "Structured mentoring, prototype development support, and clear technical documentation for student projects.",
+    tone: "card" as const,
   },
   {
     number: "06",
-    title: "Sustainable Engineering",
-    description: "Resource-conscious designs prioritizing energy efficiency, repairability, and durable material choices for lasting value.",
-    imageSrc: "https://img.b2bpic.net/free-photo/d-printing-progress_93675-131834.jpg",
-    imageAlt: "D printing in progress"
-  }
+    title: "ATS Resume Building",
+    description:
+      "Crisp, ATS-friendly resumes organized to highlight skills, academic work, and practical projects clearly.",
+    tone: "secondary" as const,
+  },
+];
+
+const FOCUS_ITEMS = [
+  {
+    tag: "Businesses & Brands",
+    title:
+      "Websites, ecommerce storefronts, fashion showcases, and branding built to give local and growing ventures a clear online presence.",
+    description: "Build & Reach",
+  },
+  {
+    tag: "Students & Innovators",
+    title:
+      "IEEE project support, working prototypes, and ATS-friendly resumes tailored for academic milestones and career steps.",
+    description: "Learn & Grow",
+  },
+  {
+    tag: "Events & Celebrations",
+    title:
+      "Thoughtfully crafted wedding websites that bring schedules, venues, and event details into one mobile-friendly link.",
+    description: "Digital Invitations",
+  },
+  {
+    tag: "Smart & Everyday Tech",
+    title:
+      "Hands-on IoT and digital concepts including Queue-Free, Registered Trees, IoT Rover, and Smart Stick.",
+    description: "Applied Ideas",
+  },
+];
+
+const FEATURED_STACK_ITEMS = [
+  {
+    title: "IoT Rover & Smart Stick",
+    description:
+      "Hands-on IoT hardware prototypes built to demonstrate connected sensing, control, and assistive everyday functionality.",
+    imageSrc: CEFABEX_MEDIA.rover.src,
+    imageAlt: CEFABEX_MEDIA.rover.alt,
+    tone: "card" as const,
+  },
+  {
+    title: "Ideation Camp Recognition",
+    description:
+      "Selected among 498 teams from 15,000+ ideas across Tamil Nadu and showcased at Rohini College of Engineering and Technology, Kanyakumari.",
+    imageSrc: CEFABEX_MEDIA.ideation.src,
+    imageAlt: CEFABEX_MEDIA.ideation.alt,
+    tone: "secondary" as const,
+    imageClassName: "object-contain p-3",
+    mediaBgClass: "bg-white",
+  },
+  {
+    title: "Web & Digital Builds",
+    description:
+      "Wedding Website, Ecommerce Website, Fashion Website, LYCA, Queue-Free, and Registered Trees—built cleanly for real users.",
+    imageSrc: CEFABEX_MEDIA.logo.src,
+    imageAlt: CEFABEX_MEDIA.logo.alt,
+    tone: "deep" as const,
+    imageClassName: "object-contain p-6 md:p-10",
+    mediaBgClass: "bg-white",
+    trimBottom: true,
+  },
+  {
+    title: "Collaborative Team Execution",
+    description:
+      "Every build, campaign, and academic project is delivered through close teamwork from Kanyakumari.",
+    imageSrc: CEFABEX_MEDIA.team.src,
+    imageAlt: CEFABEX_MEDIA.team.alt,
+    tone: "muted" as const,
+    imageClassName: "object-cover object-top",
+  },
+];
+
+const TEAM_ITEMS = [
+  {
+    role: CEFABEX_INFO.founderRole,
+    title: CEFABEX_INFO.founderName,
+    description:
+      "Leading Business Development & Operations at Cefabex Innovations, guiding ideas from first conversation to working delivery.",
+    imageSrc: CEFABEX_MEDIA.founder.src,
+    imageAlt: CEFABEX_MEDIA.founder.alt,
+    imageFit: "contain" as const,
+    imageBgClass: "bg-white",
+  },
+  {
+    role: "Cefabex Innovations",
+    title: "Our Core Team",
+    description:
+      "A collaborative team in Kanyakumari working across websites, apps, IoT & AI builds, branding, and project support.",
+    imageSrc: CEFABEX_MEDIA.team.src,
+    imageAlt: CEFABEX_MEDIA.team.alt,
+    imageClassName: "object-top",
+  },
+  {
+    role: "Recognition",
+    title: "Ideation Camp Highlight",
+    description:
+      "Representing Kanyakumari District at the District Level Ideation Camp held at Rohini College of Engineering and Technology on 22.06.2026.",
+    imageSrc: CEFABEX_MEDIA.ideation.src,
+    imageAlt: CEFABEX_MEDIA.ideation.alt,
+    imageFit: "contain" as const,
+    imageBgClass: "bg-white",
+  },
+  {
+    role: "Hardware & Expo",
+    title: "IoT Expo Rover",
+    description:
+      "Hands-on prototyping and live demonstration of connected IoT hardware systems developed under Cefabex Innovations.",
+    imageSrc: CEFABEX_MEDIA.rover.src,
+    imageAlt: CEFABEX_MEDIA.rover.alt,
+  },
 ];
 
 const HERO_TRAIL_ITEMS = [
-  { imageSrc: PROJECT_ITEMS[0].imageSrc, imageAlt: PROJECT_ITEMS[0].imageAlt },
-  { imageSrc: SOLUTION_ITEMS[0].imageSrc, imageAlt: SOLUTION_ITEMS[0].imageAlt },
-  { imageSrc: PROJECT_ITEMS[1].imageSrc, imageAlt: PROJECT_ITEMS[1].imageAlt },
-  { imageSrc: SOLUTION_ITEMS[1].imageSrc, imageAlt: SOLUTION_ITEMS[1].imageAlt },
-  { imageSrc: PROJECT_ITEMS[2].imageSrc, imageAlt: PROJECT_ITEMS[2].imageAlt },
-  { imageSrc: SOLUTION_ITEMS[3].imageSrc, imageAlt: SOLUTION_ITEMS[3].imageAlt },
-  { imageSrc: PROJECT_ITEMS[3].imageSrc, imageAlt: PROJECT_ITEMS[3].imageAlt },
-  { imageSrc: SOLUTION_ITEMS[5].imageSrc, imageAlt: SOLUTION_ITEMS[5].imageAlt },
+  {
+    imageSrc: CEFABEX_MEDIA.logo.src,
+    imageAlt: CEFABEX_MEDIA.logo.alt,
+    fit: "contain" as const,
+    bgClass: "bg-white",
+    trimBottom: true,
+  },
+  {
+    imageSrc: CEFABEX_MEDIA.founder.src,
+    imageAlt: CEFABEX_MEDIA.founder.alt,
+    fit: "contain" as const,
+    bgClass: "bg-white",
+  },
+  {
+    imageSrc: CEFABEX_MEDIA.team.src,
+    imageAlt: CEFABEX_MEDIA.team.alt,
+    positionClass: "object-top",
+  },
+  {
+    imageSrc: CEFABEX_MEDIA.ideation.src,
+    imageAlt: CEFABEX_MEDIA.ideation.alt,
+    fit: "contain" as const,
+    bgClass: "bg-white",
+  },
+  {
+    imageSrc: CEFABEX_MEDIA.rover.src,
+    imageAlt: CEFABEX_MEDIA.rover.alt,
+  },
+];
+
+const CONTACT_DETAILS = [
+  {
+    label: "Phone",
+    value: CEFABEX_INFO.phoneDisplay,
+    href: CEFABEX_INFO.phoneHref,
+  },
+  {
+    label: "Email",
+    value: CEFABEX_INFO.email,
+    href: CEFABEX_INFO.emailHref,
+  },
+  {
+    label: "Instagram",
+    value: CEFABEX_INFO.instagramHandle,
+    href: CEFABEX_INFO.instagramHref,
+    external: true,
+  },
+  {
+    label: "Location",
+    value: CEFABEX_INFO.location,
+  },
 ];
 
 export default function HomePage() {
   return (
     <>
-      <div id="hero" data-webild-section="HeroVideoScroll" data-webild-section-id="HeroVideoScroll-1" data-section="hero">
+      <div
+        id="hero"
+        data-webild-section="HeroVideoScroll"
+        data-webild-section-id="HeroVideoScroll-1"
+        data-section="hero"
+      >
         <HeroVideoScroll
           textAnimation="slide-up"
-          videoSrc="https://videos.pexels.com/video-files/6561920/6561920-hd_1280_720_25fps.mp4#_wi=1"
-          posterSrc="https://img.b2bpic.net/free-photo/technicians-work-together-evaluate-solar-cell-technology-clean-energy-device_482257-130589.jpg"
-          tag="Cefabex Innovations"
-          title="Engineering Ideas Into Real-World Impact."
-          description="Cefabex Innovations is an innovation-driven company focused on practical solutions, applied engineering, and purposeful technology."
+          logoSrc={CEFABEX_MEDIA.logo.src}
+          logoAlt={CEFABEX_MEDIA.logo.alt}
+          tag={CEFABEX_INFO.name}
+          tagline={CEFABEX_INFO.tagline}
+          title={CEFABEX_INFO.heroHeadline}
+          description="Cefabex Innovations is a Kanyakumari-based team building websites, apps, IoT & AI solutions, branding, IEEE project support, and ATS-friendly resumes."
           primaryButton={{
-            text: "Explore Our Solutions",
-            href: "#solutions"
+            text: "Explore Our Services",
+            href: "/services",
           }}
           secondaryButton={{
             text: "Contact Us",
-            href: "#contact"
+            href: "#contact",
           }}
           trailItems={HERO_TRAIL_ITEMS}
         />
       </div>
 
-      <div id="about" data-webild-section="AboutTextFill" data-webild-section-id="AboutTextFill-1" data-section="about">
+      <div
+        id="about"
+        data-webild-section="AboutTextFill"
+        data-webild-section-id="AboutTextFill-1"
+        data-section="about"
+      >
         <AboutTextFill
           textAnimation="slide-up"
-          tag="About Us"
-          title="Practical engineering built for complex, real-world challenges."
-          description="We bring together technical rigor, iterative prototyping, and thoughtful design to turn ambitious ideas into dependable systems."
+          tag="About Cefabex Innovations"
+          title="Turning practical ideas into working digital and smart solutions."
+          description="Based in Kanyakumari, we help students, creators, and growing businesses move from concept to launch with focused execution."
           primaryButton={{
-            text: "Our Expertise",
-            href: "#expertise"
+            text: "View Our Services",
+            href: "/services",
           }}
-          imageSrc="https://img.b2bpic.net/free-photo/corporate-modern-business-people_23-2147704558.jpg"
-          imageAlt="Corporate modern business people"
+          secondaryButton={{
+            text: "Meet the Founder",
+            href: "#founder",
+          }}
+          imageSrc={CEFABEX_MEDIA.team.src}
+          imageAlt={CEFABEX_MEDIA.team.alt}
+          imageClassName="object-top"
+          mediaAspectClass="aspect-[4/3] md:aspect-[16/10]"
         />
       </div>
 
-      <div id="expertise" data-webild-section="ParticleBento" data-webild-section-id="ParticleBento-1" data-section="expertise">
+      <div
+        id="founder"
+        data-webild-section="FounderSpotlight"
+        data-section="founder"
+        className="py-20"
+      >
+        <section aria-label="Founder spotlight" className="mx-auto w-full max-w-6xl px-6">
+          <div className="flex flex-col items-center gap-3 text-center mb-10">
+            <AppearOnScroll variant="fade">
+              <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
+                <p>Founder Spotlight</p>
+              </div>
+            </AppearOnScroll>
+            <WordByWordReveal
+              text={CEFABEX_INFO.founderName}
+              variant="slide-up"
+              tag="h2"
+              className="text-3xl md:text-5xl 2xl:text-6xl leading-[1.15] font-semibold text-center text-balance"
+            />
+            <p className="font-mono text-xs md:text-sm uppercase tracking-[0.14em] text-foreground/65">
+              {CEFABEX_INFO.founderRole} · {CEFABEX_INFO.name}
+            </p>
+          </div>
+
+          <AppearOnScroll variant="slide-up">
+            <div className="overflow-hidden rounded-[var(--radius)] border border-foreground/10 bg-card shadow-[0_1px_3px_0_rgb(0_0_0/0.04)]">
+              <div className="relative w-full bg-white">
+                <Media
+                  src={CEFABEX_MEDIA.founder.src}
+                  alt={CEFABEX_MEDIA.founder.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="block w-full h-auto object-contain"
+                />
+              </div>
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-t border-foreground/10 p-6 md:p-8">
+                <div className="flex max-w-2xl flex-col gap-2">
+                  <h3 className="font-serif text-xl md:text-2xl leading-tight">
+                    Business Development &amp; Operations
+                  </h3>
+                  <p className="text-sm md:text-base leading-snug text-foreground/75">
+                    Guiding {CEFABEX_INFO.name} in {CEFABEX_INFO.location} under the motto{" "}
+                    <span className="font-mono text-foreground">{CEFABEX_INFO.tagline}</span>—helping
+                    clients and students turn ideas into dependable digital products, branding, and
+                    prototypes.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-2.5 shrink-0">
+                  <a
+                    href={CEFABEX_INFO.phoneHref}
+                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm text-primary-foreground transition-opacity hover:opacity-90"
+                  >
+                    <Phone className="size-3.5" strokeWidth={1.7} />
+                    <span>{CEFABEX_INFO.phoneDisplay}</span>
+                  </a>
+                  <a
+                    href={CEFABEX_INFO.instagramHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-10 items-center gap-2 rounded-lg bg-secondary px-4 text-sm text-secondary-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                  >
+                    <Instagram className="size-3.5" strokeWidth={1.7} />
+                    <span>{CEFABEX_INFO.instagramHandle}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </AppearOnScroll>
+        </section>
+      </div>
+
+      <div
+        id="expertise"
+        data-webild-section="ParticleBento"
+        data-webild-section-id="ParticleBento-1"
+        data-section="expertise"
+      >
         <ParticleBento
-          label="Our Expertise"
-          title="Core capabilities engineered to move ideas forward."
+          label="Our Services"
+          title="Six core services built to help ideas build, reach, and grow."
           primaryButton={{
-            text: "Our Projects",
-            href: "#projects"
+            text: "Explore Services",
+            href: "/services",
           }}
-          ariaLabel="Our expertise"
+          secondaryButton={{
+            text: "See Projects",
+            href: "#projects",
+          }}
+          ariaLabel="Our services"
           items={EXPERTISE_ITEMS}
         />
       </div>
 
-      <div id="solutions" data-webild-section="StackingCardsIntro" data-webild-section-id="StackingCardsIntro-1" data-section="solutions">
+      <div
+        id="solutions"
+        data-webild-section="StackingCardsIntro"
+        data-webild-section-id="StackingCardsIntro-1"
+        data-section="solutions"
+      >
         <StackingCardsIntro
           textAnimation="slide-up"
-          tag="Innovation & Solutions"
-          title="Solutions Built to Perform"
-          description="From early concept exploration to functional deployment, our engineering solutions address practical challenges with precision and clarity."
-          ariaLabel="Innovation and solutions"
+          tag={CEFABEX_INFO.tagline}
+          title="What We Build & Support"
+          description="From responsive websites and apps to IoT & AI prototypes, branding, IEEE project support, and ATS resumes."
+          primaryButton={{
+            text: "Go to Our Services",
+            href: "/services",
+          }}
+          ariaLabel="What we build and support"
           items={SOLUTION_ITEMS}
         />
       </div>
 
-      <div id="industries" data-webild-section="ExpandingQuoteCards" data-webild-section-id="ExpandingQuoteCards-1" data-section="industries" className="py-20">
+      <div
+        id="industries"
+        data-webild-section="ExpandingQuoteCards"
+        data-webild-section-id="ExpandingQuoteCards-1"
+        data-section="industries"
+        className="py-20"
+      >
         <div className="flex flex-col items-center gap-2 w-full max-w-6xl px-6 mx-auto mb-8 md:mb-10 text-center">
           <AppearOnScroll variant="fade">
             <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
-              <p>Industries &amp; Applications</p>
+              <p>Who We Support</p>
             </div>
           </AppearOnScroll>
           <WordByWordReveal
-            text="Where Our Engineering Applies"
+            text="Practical Support Across Every Stage"
             variant="slide-up"
             tag="h2"
             className="md:max-w-8/10 text-3xl md:text-5xl 2xl:text-6xl leading-[1.15] font-semibold text-center text-balance"
           />
           <WordByWordReveal
-            text="Adaptable technical solutions shaped around real operational environments and industry requirements."
+            text="Clear, honest solutions shaped for businesses, events, students, and everyday technology ideas."
             variant="slide-up"
             tag="p"
             className="md:max-w-7/10 text-base md:text-lg 2xl:text-xl leading-snug text-center text-balance"
           />
         </div>
         <ExpandingQuoteCards
-          items={INDUSTRY_ITEMS}
+          items={FOCUS_ITEMS}
           initialIndex={0}
-          ariaLabel="Industries and applications"
+          ariaLabel="Who we support"
         />
       </div>
 
-      <div id="projects" data-webild-section="StackingCards3D" data-webild-section-id="StackingCards3D-1" data-section="projects">
+      <div
+        id="projects"
+        data-webild-section="StackingCards3D"
+        data-webild-section-id="StackingCards3D-1"
+        data-section="projects"
+      >
         <StackingCards3D
-          tag="Our Projects"
-          title="Featured Concepts & Builds"
+          tag="Featured Highlights"
+          title="Our Projects & Builds"
           primaryButton={{
-            text: "Start a Collaboration",
-            href: "#contact"
+            text: "Start a Project",
+            href: "#contact",
           }}
           layout="split"
           ariaLabel="Our projects"
-          items={PROJECT_ITEMS}
+          items={FEATURED_STACK_ITEMS}
         />
       </div>
 
-      <div id="team" data-webild-section="TeamDisciplinesSection" data-webild-section-id="TeamDisciplinesSection-1" data-section="team">
+      <div
+        id="projects-list"
+        data-webild-section="ProjectsMarqueeList"
+        data-section="projects-list"
+      >
+        <ProjectsMarqueeList />
+      </div>
+
+      <div
+        id="achievements"
+        data-webild-section="AchievementsGallery"
+        data-section="achievements"
+        className="py-20"
+      >
+        <section aria-label="Achievements and real photo gallery" className="mx-auto w-full max-w-6xl px-6">
+          <div className="flex flex-col items-center gap-3 text-center mb-10">
+            <AppearOnScroll variant="fade">
+              <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
+                <p>Achievements &amp; Gallery</p>
+              </div>
+            </AppearOnScroll>
+            <WordByWordReveal
+              text="Real Moments & Milestones"
+              variant="slide-up"
+              tag="h2"
+              className="md:max-w-8/10 text-3xl md:text-5xl 2xl:text-6xl leading-[1.15] font-semibold text-center text-balance"
+            />
+            <WordByWordReveal
+              text="Authentic snapshots from our Ideation Camp participation, IoT Expo Rover showcase, and team in Kanyakumari."
+              variant="slide-up"
+              tag="p"
+              className="md:max-w-7/10 text-base md:text-lg leading-snug text-center text-balance text-foreground/75"
+            />
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            {CEFABEX_ACHIEVEMENTS.map((item, index) => {
+              const spanClass = index === 0 ? "lg:col-span-7" : "lg:col-span-5";
+              const isFirst = index === 0;
+              return (
+                <AppearOnScroll
+                  key={item.title}
+                  variant="slide-up"
+                  delay={index * 0.08}
+                  className={`${isFirst ? "lg:row-span-2" : ""} ${spanClass} h-full`}
+                >
+                  <article className="flex h-full flex-col overflow-hidden rounded-[var(--radius)] border border-foreground/10 bg-card text-card-foreground shadow-[0_1px_3px_0_rgb(0_0_0/0.04)]">
+                    <div
+                      className={`relative w-full overflow-hidden ${
+                        item.fit === "contain"
+                          ? "bg-white p-3 md:p-4"
+                          : "aspect-[16/10] bg-secondary"
+                      }`}
+                    >
+                      <Media
+                        src={item.imageSrc}
+                        alt={item.imageAlt}
+                        loading="lazy"
+                        decoding="async"
+                        className={
+                          item.fit === "contain"
+                            ? "block w-full h-auto max-h-[34rem] mx-auto object-contain"
+                            : "h-full w-full object-cover object-top"
+                        }
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col gap-2 border-t border-foreground/10 p-5 md:p-6">
+                      <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent">
+                        {item.badge}
+                      </span>
+                      <h3 className="font-serif text-xl md:text-2xl leading-tight">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm font-mono text-foreground/60">{item.subtitle}</p>
+                      <p className="mt-1 text-sm leading-relaxed text-foreground/75">
+                        {item.description}
+                      </p>
+                    </div>
+                  </article>
+                </AppearOnScroll>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+
+      <div
+        id="team"
+        data-webild-section="TeamDisciplinesSection"
+        data-webild-section-id="TeamDisciplinesSection-1"
+        data-section="team"
+      >
         <TeamDisciplinesSection
-          tag="Our Team"
-          title="Multidisciplinary Engineering Talent"
-          description="Specialists across mechanical, embedded, software, and strategy disciplines working closely to bring practical ideas to life."
+          tag="People & Highlights"
+          title="Built by Our Team in Kanyakumari"
+          description="Leadership, teamwork, innovation events, and hands-on prototyping behind Cefabex Innovations."
           items={TEAM_ITEMS}
           primaryButton={{
             text: "Work With Us",
-            href: "#contact"
+            href: "#contact",
           }}
           textAnimation="slide-up"
         />
       </div>
 
-      <div id="contact" data-webild-section="ContactParallaxCard" data-webild-section-id="ContactParallaxCard-1" data-section="contact">
+      <div
+        id="contact"
+        data-webild-section="ContactParallaxCard"
+        data-webild-section-id="ContactParallaxCard-1"
+        data-section="contact"
+      >
         <ContactParallaxCard
-          title="Business Collaboration Enquiry"
-          videoSrc="https://videos.pexels.com/video-files/6561920/6561920-hd_1280_720_25fps.mp4#_wi=2"
-          posterSrc="https://img.b2bpic.net/free-photo/detail-shot-skyscrapers_1359-546.jpg"
-          imageAlt="Modern corporate skyscrapers glass facade"
+          title="Start a Conversation"
+          emblemSrc={CEFABEX_MEDIA.logo.src}
+          contactTagline={CEFABEX_INFO.tagline}
+          contactHeading="Reach Cefabex Innovations Directly"
+          contactDetails={CONTACT_DETAILS}
           inputs={[
             {
               name: "name",
               type: "text",
               placeholder: "Your name",
-              required: true
+              required: true,
             },
             {
               name: "email",
               type: "email",
-              placeholder: "Work email",
-              required: true
+              placeholder: "Your email",
+              required: true,
             },
             {
-              name: "organization",
-              type: "text",
-              placeholder: "Company or organization"
-            }
+              name: "phone",
+              type: "tel",
+              placeholder: "Phone number (optional)",
+            },
           ]}
           textarea={{
             name: "message",
-            placeholder: "Tell us about your technical challenge, project scope, or collaboration idea...",
+            placeholder: "Tell us about your website, app, IoT/AI, branding, IEEE project, or resume requirement...",
             rows: 4,
-            required: true
+            required: true,
           }}
           buttonText="Send Enquiry"
-          footerText="Have an idea worth engineering? Reach out to start a conversation."
+          footerText="Prefer calling or messaging directly? Use the links beside this form."
           footerLink={{
-            text: "Explore Solutions",
-            href: "#solutions"
+            text: "Our Services",
+            href: "/services",
           }}
         />
+      </div>
+
+      <div
+        id="contact-strip"
+        data-webild-section="ContactStrip"
+        data-section="contact-strip"
+      >
+        <ContactStrip />
       </div>
     </>
   );
