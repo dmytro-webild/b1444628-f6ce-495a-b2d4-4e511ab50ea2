@@ -409,14 +409,18 @@ const ParticleBento = ({ items = DEFAULT_ITEMS, label, title, primaryButton, sec
   const dense = items.length > 3;
 
   return (
-    <section aria-label={ariaLabel || title || label || "Services"} className={cn("marker-reveal relative bg-background px-6 py-28 text-foreground md:px-12 md:py-40", className)}>
-      <div className={cn("mx-auto flex max-w-6xl flex-col gap-10", row ? "md:gap-8" : "md:gap-14")}>
+    <section aria-label={ariaLabel || title || label || "Services"} className={cn("marker-reveal relative bg-background px-6 py-20 text-foreground", className)}>
+      <div className={cn("mx-auto flex max-w-6xl flex-col gap-8", row ? "md:gap-8" : "md:gap-10")}>
         {hasHeader && (
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-12">
-            <div className="flex min-w-0 flex-col gap-4 md:max-w-xl">
-              {label && <p className="inline-flex w-fit items-center rounded-full border border-border bg-secondary/60 px-3 py-1 text-[0.8125rem] font-medium text-foreground font-body">{label}</p>}
+            <div className="flex min-w-0 flex-col gap-3 md:max-w-xl">
+              {label && (
+                <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
+                  <p>{label}</p>
+                </div>
+              )}
               {title && (
-                <MarkerText as="h2" color="var(--foreground)" className="text-balance font-(family-name:--font-heading) text-[clamp(2rem,3.4vw,3.25rem)] leading-[1.05] tracking-[-0.02em]">
+                <MarkerText as="h2" color="var(--foreground)" className="text-balance text-3xl md:text-5xl 2xl:text-6xl leading-[1.15] font-semibold">
                   {title}
                 </MarkerText>
               )}
@@ -426,12 +430,12 @@ const ParticleBento = ({ items = DEFAULT_ITEMS, label, title, primaryButton, sec
                 {(primaryButton || secondaryButton) && (
                   <div className="flex flex-wrap gap-3">
                     {primaryButton && (
-                      <a href={primaryButton.href} className="btn-primary inline-flex h-10 items-center justify-center rounded-[var(--radius-button,999px)] bg-primary px-5 text-[0.85rem] font-medium text-primary-foreground">
+                      <a href={primaryButton.href} className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-primary bg-primary text-primary-foreground">
                         {primaryButton.text}
                       </a>
                     )}
                     {secondaryButton && (
-                      <a href={secondaryButton.href} className="btn-secondary inline-flex h-10 items-center justify-center rounded-[var(--radius-button,999px)] bg-secondary px-5 text-[0.85rem] font-medium text-secondary-foreground">
+                      <a href={secondaryButton.href} className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-secondary bg-secondary text-secondary-foreground">
                         {secondaryButton.text}
                       </a>
                     )}
@@ -445,16 +449,16 @@ const ParticleBento = ({ items = DEFAULT_ITEMS, label, title, primaryButton, sec
         <div ref={gridRef} className="relative">
           <div ref={hostRef} className="pointer-events-none absolute inset-0 z-10" />
 
-          <ul className="grid grid-cols-1 gap-4 md:grid-cols-6">
+          <ul className="grid grid-cols-1 gap-5 md:grid-cols-6">
             {items.map((item, i) => (
               <motion.li
-                key={i}
+                key={item.title ?? item.shape}
                 initial={reduceMotion ? false : { opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true, margin: "-5%" }}
                 transition={{ duration: 0.9, ease, delay: (i % 3) * 0.08 }}
                 className={
-                  "group relative flex flex-col overflow-hidden rounded-[var(--radius-card,1.5rem)] border border-foreground/10 bg-foreground/[0.03] transition-colors duration-500 hover:border-foreground/25 hover:bg-foreground/[0.05] " +
+                  "group relative flex flex-col overflow-hidden rounded-[var(--radius)] border border-foreground/10 bg-foreground/[0.03] transition-colors duration-500 hover:border-accent/50 hover:bg-foreground/[0.05] " +
                   (row ? "md:col-span-2" : SPANS[i % SPANS.length])
                 }
               >
@@ -468,11 +472,11 @@ const ParticleBento = ({ items = DEFAULT_ITEMS, label, title, primaryButton, sec
                 </div>
                 {(item.title || (item.tags && item.tags.length > 0)) && (
                 <div className={cn("flex flex-1 flex-col gap-3 p-6 pt-0", dense ? "md:px-6 md:pb-5" : "md:p-8 md:pt-0")}>
-                  {item.title && <h3 className={cn("line-clamp-2 pb-[0.12em] font-(family-name:--font-heading) leading-[1.1] tracking-[-0.02em]", dense ? "text-[clamp(1.25rem,1.6vw,1.5rem)]" : "text-[clamp(1.75rem,2.6vw,2.5rem)]")}>{item.title}</h3>}
+                  {item.title && <h3 className={cn("line-clamp-2 pb-[0.12em] leading-[1.15]", dense ? "text-xl md:text-2xl" : "text-2xl md:text-3xl")}>{item.title}</h3>}
                   {item.tags && item.tags.length > 0 && (
                     <div className="mt-auto flex flex-wrap gap-2 pt-2">
                       {item.tags.map((tag) => (
-                        <p key={tag} className="rounded-full border border-foreground/15 px-3 py-1 text-xs text-foreground/70 [font-family:var(--font-label,var(--font-mono))]">
+                        <p key={tag} className="rounded-full border border-foreground/15 px-3 py-1 text-xs text-foreground/70 font-mono">
                           {tag}
                         </p>
                       ))}

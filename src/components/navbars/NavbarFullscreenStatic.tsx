@@ -76,7 +76,10 @@ const NavbarFullscreenStatic = ({ logo = "Studio", navItems = DEFAULT_NAV_ITEMS,
         <div className="flex items-center gap-2 xl:gap-3 2xl:gap-4">
           <a href={ctaButton.href} className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-primary bg-primary text-primary-foreground">{ctaButton.text}</a>
 
-          <div
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={menuOpen}
             className="relative flex items-center justify-center size-10 rounded-lg cursor-pointer bg-primary text-primary-foreground"
             onClick={() => setMenuOpen(!menuOpen)}
           >
@@ -92,38 +95,38 @@ const NavbarFullscreenStatic = ({ logo = "Studio", navItems = DEFAULT_NAV_ITEMS,
                 menuOpen ? "-rotate-45" : "translate-y-1"
               )}
             />
-          </div>
+          </button>
         </div>
       </div>
 
       <div
-        className="fixed inset-0 flex flex-col items-center justify-center bg-foreground pointer-events-auto transition-[clip-path] duration-700 ease-[cubic-bezier(0.9,0,0.1,1)]"
+        className="fixed inset-0 flex flex-col items-center justify-center overflow-y-auto px-6 py-24 bg-foreground pointer-events-auto transition-[clip-path] duration-700 ease-[cubic-bezier(0.9,0,0.1,1)]"
         style={{
           clipPath: menuOpen
             ? "polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)"
             : "polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)"
         }}
       >
-        <div className="flex flex-col items-center">
+        <div className="flex flex-col items-center w-full max-w-4xl">
           {navItems.map((item, index) => (
-            <div key={item.name} className="overflow-hidden">
+            <div key={item.name} className="w-full overflow-hidden">
               <a
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href, () => setMenuOpen(false))}
-                className="group flex items-center gap-4 py-4"
+                className="group flex items-center justify-between gap-4 py-2.5 md:py-3.5"
                 style={{
                   transform: menuOpen ? "translateY(0%)" : "translateY(100%)",
                   transition: "transform 0.5s cubic-bezier(0.7, 0, 0.3, 1)",
                   transitionDelay: menuOpen
-                    ? `${0.3 + index * 0.05}s`
-                    : `${(navItems.length - 1 - index) * 0.05}s`
+                    ? `${0.3 + index * 0.04}s`
+                    : `${(navItems.length - 1 - index) * 0.04}s`
                 }}
               >
-                <span className="text-5xl md:text-8xl font-medium text-background group-hover:ml-4 transition-[margin] duration-300">
+                <span className="text-3xl sm:text-4xl md:text-6xl font-medium text-background group-hover:ml-4 transition-[margin] duration-300">
                   {item.name}
                 </span>
                 <ArrowUpRight
-                  className="h-12 md:h-24 w-auto text-background group-hover:rotate-45 group-hover:mr-4 transition-all duration-300"
+                  className="h-7 sm:h-9 md:h-12 w-auto shrink-0 text-background group-hover:rotate-45 group-hover:mr-2 transition-all duration-300"
                   strokeWidth={1.5}
                 />
               </a>

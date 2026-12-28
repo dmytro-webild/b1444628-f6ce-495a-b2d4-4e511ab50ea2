@@ -14,7 +14,8 @@ type ContactParallaxCardProps = {
   textarea?: { name: string; placeholder: string; rows?: number; required?: boolean };
   buttonText: string;
   footerText: string;
-  footerLink: { text: string; href: string; imageSrc: string };
+  footerLink?: { text: string; href: string; imageSrc?: string; imageAlt?: string };
+  imageAlt?: string;
   onSubmit?: (data: Record<string, string>) => void;
   successText?: string;
   sendingText?: string;
@@ -24,6 +25,7 @@ type ContactParallaxCardProps = {
 const ContactParallaxCard = ({
   title,
   imageSrc,
+  imageAlt = "",
   videoSrc,
   inputs,
   textarea,
@@ -75,9 +77,9 @@ const ContactParallaxCard = ({
         {videoSrc ? (
           <LazyVideo src={videoSrc} className="absolute inset-0 w-full h-[120%] object-cover rounded-none" />
         ) : (
-          <Media src={imageSrc} alt="" loading="lazy" decoding="async" className="absolute inset-0 w-full h-[120%] object-cover rounded-none" />
+          <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="absolute inset-0 w-full h-[120%] object-cover rounded-none" />
         )}
-        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-0 bg-black/40" />
       </motion.div>
 
       <div className="relative z-10 flex items-center h-full px-8 md:px-12">
@@ -137,15 +139,22 @@ const ContactParallaxCard = ({
               </button>
             </form>
 
-            <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-6">
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
               <p className="text-base text-white/75">{footerText}</p>
-              <a
-                href={footerLink.href}
-                className="flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-sm p-1.5 pr-5 text-sm font-medium text-white whitespace-nowrap transition-colors hover:bg-white/25"
-              >
-                <Media src={footerLink.imageSrc} alt="" loading="lazy" decoding="async" className="h-8 w-8 rounded-full object-cover" />
-                {footerLink.text}
-              </a>
+              {footerLink && (
+                <a
+                  href={footerLink.href}
+                  className={cn(
+                    "flex items-center gap-2 rounded-full bg-white/15 backdrop-blur-sm text-sm font-medium text-white whitespace-nowrap transition-colors hover:bg-white/25",
+                    footerLink.imageSrc ? "p-1.5 pr-5" : "px-5 py-2.5"
+                  )}
+                >
+                  {footerLink.imageSrc && (
+                    <Media src={footerLink.imageSrc} alt={footerLink.imageAlt ?? ""} loading="lazy" decoding="async" className="h-8 w-8 rounded-full object-cover" />
+                  )}
+                  {footerLink.text}
+                </a>
+              )}
             </div>
           </motion.div>
         </div>
