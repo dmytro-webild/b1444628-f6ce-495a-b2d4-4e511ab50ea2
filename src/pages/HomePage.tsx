@@ -1,7 +1,7 @@
 import HeroVideoScroll from "@/components/sections/hero/HeroVideoScroll";
 import AboutTextFill from "@/components/sections/about/AboutTextFill";
 import ParticleBento from "@/components/showcase/ParticleBento";
-import FeaturesMediaColumns from "@/components/sections/features/FeaturesMediaColumns";
+import StackingCardsIntro from "@/components/showcase/StackingCardsIntro";
 import ExpandingQuoteCards from "@/components/showcase/ExpandingQuoteCards";
 import StackingCards3D from "@/components/showcase/StackingCards3D";
 import TeamDisciplinesSection from "@/components/sections/team/TeamDisciplinesSection";
@@ -172,44 +172,51 @@ export default function HomePage() {
         />
       </div>
 
-      <div id="solutions" data-webild-section="FeaturesMediaColumns" data-webild-section-id="FeaturesMediaColumns-1" data-section="solutions">
-        <FeaturesMediaColumns
+      <div id="solutions" data-webild-section="StackingCardsIntro" data-webild-section-id="StackingCardsIntro-1" data-section="solutions">
+        <StackingCardsIntro
           textAnimation="slide-up"
           tag="Innovation & Solutions"
           title="Solutions Built to Perform"
           description="From early concept exploration to functional deployment, our engineering solutions address practical challenges with precision and clarity."
+          ariaLabel="Innovation and solutions"
           items={[
             {
+              number: "01",
               title: "Smart Industrial Systems",
               description: "Integrated monitoring, control, and instrumentation designed to streamline technical workflows and improve operational visibility.",
               imageSrc: "https://img.b2bpic.net/free-photo/steel-pipelines-cables-plant_1359-132.jpg",
               imageAlt: "steel pipelines and cables in a plant"
             },
             {
+              number: "02",
               title: "Automation & Robotics",
               description: "Dependable automated assemblies and precision mechanisms engineered for repeatable motion, handling, and process support.",
               imageSrc: "https://img.b2bpic.net/free-photo/ai-powered-device-concept_23-2151924143.jpg",
               imageAlt: "Ai powered device concept"
             },
             {
+              number: "03",
               title: "Digital Engineering Platforms",
               description: "Purpose-built web tools, operational dashboards, and software workflows connecting hardware systems with intuitive user control.",
               imageSrc: "https://img.b2bpic.net/free-photo/businessman-using-digital-tools-draft-plan-office-spaces-relocate_482257-90846.jpg",
               imageAlt: "Businessman using digital tools to draft and plan office spaces to relocate"
             },
             {
+              number: "04",
               title: "Connected IoT Architecture",
               description: "Sensor nodes, embedded firmware, and structured communication pipelines built for dependable operation across field environments.",
               imageSrc: "https://img.b2bpic.net/free-photo/computerchip-technology-electronics-industry_93675-128223.jpg",
               imageAlt: "Computerchip, Technology and Electronics Industry"
             },
             {
+              number: "05",
               title: "Rapid Prototyping & R&D",
               description: "Functional proof-of-concept builds, CAD validation, and iterative lab testing to verify feasibility before full production.",
               imageSrc: "https://img.b2bpic.net/free-photo/designer-using-3d-printer_23-2150942011.jpg",
               imageAlt: "Designer using a 3d printer"
             },
             {
+              number: "06",
               title: "Sustainable Engineering",
               description: "Resource-conscious designs prioritizing energy efficiency, repairability, and durable material choices for lasting value.",
               imageSrc: "https://img.b2bpic.net/free-photo/close-up-perforated-fabric_23-2149894504.jpg",

@@ -24,36 +24,40 @@ export default function Layout() {
           navItems={[
             {
               name: "Home",
-              href: "#hero"
+              href: "/#hero"
             },
             {
               name: "About Us",
-              href: "#about"
+              href: "/#about"
+            },
+            {
+              name: "Our Services",
+              href: "/services"
             },
             {
               name: "Our Expertise",
-              href: "#expertise"
+              href: "/#expertise"
             },
             {
               name: "Innovation & Solutions",
-              href: "#solutions"
+              href: "/#solutions"
             },
             {
               name: "Our Projects",
-              href: "#projects"
+              href: "/#projects"
             },
             {
               name: "Our Team",
-              href: "#team"
+              href: "/#team"
             },
             {
               name: "Contact Us",
-              href: "#contact"
+              href: "/#contact"
             }
           ]}
           ctaButton={{
             text: "Contact Us",
-            href: "#contact"
+            href: "/#contact"
           }}
         />
       </header>
@@ -68,19 +72,23 @@ export default function Layout() {
               items: [
                 {
                   label: "Home",
-                  href: "#hero"
+                  href: "/#hero"
                 },
                 {
                   label: "About Us",
-                  href: "#about"
+                  href: "/#about"
+                },
+                {
+                  label: "Our Services",
+                  href: "/services"
                 },
                 {
                   label: "Our Expertise",
-                  href: "#expertise"
+                  href: "/#expertise"
                 },
                 {
                   label: "Our Projects",
-                  href: "#projects"
+                  href: "/#projects"
                 }
               ]
             },
@@ -89,19 +97,19 @@ export default function Layout() {
               items: [
                 {
                   label: "Smart Systems",
-                  href: "#solutions"
+                  href: "/#solutions"
                 },
                 {
                   label: "Automation & Robotics",
-                  href: "#solutions"
+                  href: "/#solutions"
                 },
                 {
                   label: "Digital Platforms",
-                  href: "#solutions"
+                  href: "/#solutions"
                 },
                 {
                   label: "Rapid Prototyping",
-                  href: "#solutions"
+                  href: "/#solutions"
                 }
               ]
             },
@@ -110,19 +118,19 @@ export default function Layout() {
               items: [
                 {
                   label: "Manufacturing",
-                  href: "#industries"
+                  href: "/#industries"
                 },
                 {
                   label: "Energy & Mobility",
-                  href: "#industries"
+                  href: "/#industries"
                 },
                 {
                   label: "Healthcare Tech",
-                  href: "#industries"
+                  href: "/#industries"
                 },
                 {
                   label: "Smart Infrastructure",
-                  href: "#industries"
+                  href: "/#industries"
                 }
               ]
             },
@@ -131,15 +139,15 @@ export default function Layout() {
               items: [
                 {
                   label: "Our Team",
-                  href: "#team"
+                  href: "/#team"
                 },
                 {
                   label: "Contact Us",
-                  href: "#contact"
+                  href: "/#contact"
                 },
                 {
                   label: "Collaboration Enquiry",
-                  href: "#contact"
+                  href: "/#contact"
                 }
               ]
             }
