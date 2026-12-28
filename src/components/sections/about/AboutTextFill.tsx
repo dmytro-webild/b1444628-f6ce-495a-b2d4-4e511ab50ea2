@@ -1,3 +1,5 @@
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
 import WordByWordReveal from "@/components/animation/WordByWordReveal";
 import TextColorFillOnScroll from "@/components/animation/TextColorFillOnScroll";
@@ -24,6 +26,15 @@ const AboutTextFill = ({
   videoSrc,
   textAnimation,
 }: AboutTextFillProps) => {
+  const mediaRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: mediaRef,
+    offset: ["start end", "center center"],
+  });
+  const mediaScale = useTransform(scrollYProgress, [0, 1], [0.92, 1]);
+  const mediaY = useTransform(scrollYProgress, [0, 1], [40, 0]);
+
   return (
     <section aria-label="About section" className="py-20">
       <div className="flex flex-col gap-8 md:gap-10 mx-auto w-full max-w-6xl px-6">
@@ -61,9 +72,13 @@ const AboutTextFill = ({
           )}
         </div>
 
-        <div className="relative overflow-hidden rounded aspect-square md:aspect-video">
-          <ParallaxImage src={imageSrc} videoSrc={videoSrc} alt={imageAlt} />
-        </div>
+        <motion.div
+          ref={mediaRef}
+          style={reduceMotion ? undefined : { scale: mediaScale, y: mediaY }}
+          className="relative overflow-hidden rounded aspect-square md:aspect-video will-change-transform"
+        >
+          <ParallaxImage src={imageSrc} videoSrc={videoSrc} alt={imageAlt} drift={10} />
+        </motion.div>
       </div>
     </section>
   );

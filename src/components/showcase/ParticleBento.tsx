@@ -415,9 +415,15 @@ const ParticleBento = ({ items = DEFAULT_ITEMS, label, title, primaryButton, sec
           <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between md:gap-12">
             <div className="flex min-w-0 flex-col gap-3 md:max-w-xl">
               {label && (
-                <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
+                <motion.div
+                  initial={reduceMotion ? false : { opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.6, ease }}
+                  className="px-3 py-1 mb-1 text-sm card rounded w-fit"
+                >
                   <p>{label}</p>
-                </div>
+                </motion.div>
               )}
               {title && (
                 <MarkerText as="h2" color="var(--foreground)" className="text-balance text-3xl md:text-5xl 2xl:text-6xl leading-[1.15] font-semibold">
@@ -426,22 +432,26 @@ const ParticleBento = ({ items = DEFAULT_ITEMS, label, title, primaryButton, sec
               )}
             </div>
             {(primaryButton || secondaryButton) && (
-              <div className="flex max-w-md flex-col gap-5">
-                {(primaryButton || secondaryButton) && (
-                  <div className="flex flex-wrap gap-3">
-                    {primaryButton && (
-                      <a href={primaryButton.href} className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-primary bg-primary text-primary-foreground">
-                        {primaryButton.text}
-                      </a>
-                    )}
-                    {secondaryButton && (
-                      <a href={secondaryButton.href} className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-secondary bg-secondary text-secondary-foreground">
-                        {secondaryButton.text}
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
+              <motion.div
+                initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.65, delay: 0.12, ease }}
+                className="flex max-w-md flex-col gap-5"
+              >
+                <div className="flex flex-wrap gap-3">
+                  {primaryButton && (
+                    <a href={primaryButton.href} className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-primary bg-primary text-primary-foreground">
+                      {primaryButton.text}
+                    </a>
+                  )}
+                  {secondaryButton && (
+                    <a href={secondaryButton.href} className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-secondary bg-secondary text-secondary-foreground">
+                      {secondaryButton.text}
+                    </a>
+                  )}
+                </div>
+              </motion.div>
             )}
           </div>
         )}
@@ -453,10 +463,10 @@ const ParticleBento = ({ items = DEFAULT_ITEMS, label, title, primaryButton, sec
             {items.map((item, i) => (
               <motion.li
                 key={item.title ?? item.shape}
-                initial={reduceMotion ? false : { opacity: 0 }}
-                whileInView={{ opacity: 1 }}
+                initial={reduceMotion ? false : { opacity: 0, y: 28, scale: 0.97 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: "-5%" }}
-                transition={{ duration: 0.9, ease, delay: (i % 3) * 0.08 }}
+                transition={{ duration: 0.8, ease, delay: (i % 3) * 0.08 }}
                 className={
                   "group relative flex flex-col overflow-hidden rounded-[var(--radius)] border border-foreground/10 bg-foreground/[0.03] transition-colors duration-500 hover:border-accent/50 hover:bg-foreground/[0.05] " +
                   (row ? "md:col-span-2" : SPANS[i % SPANS.length])

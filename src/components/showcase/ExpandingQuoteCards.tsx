@@ -27,7 +27,11 @@ const ExpandingQuoteCards = ({ items, initialIndex = 0, className = "", ariaLabe
 
   return (
     <section aria-label={ariaLabel} className={`w-full px-6 ${className}`}>
-      <div
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y: 36 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={reduce ? { duration: 0 } : { duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
         style={
           {
             "--open-w": `calc((100cqw - ${n - 1} * 0.75rem - ${n} * 3.5rem) * ${66 / (66 + 17 * (n - 1))})`,
@@ -81,7 +85,7 @@ const ExpandingQuoteCards = ({ items, initialIndex = 0, className = "", ariaLabe
             </motion.div>
           );
         })}
-      </div>
+      </motion.div>
     </section>
   );
 };

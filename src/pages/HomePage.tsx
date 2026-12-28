@@ -127,8 +127,9 @@ export default function HomePage() {
     <>
       <div id="hero" data-webild-section="HeroVideoScroll" data-webild-section-id="HeroVideoScroll-1" data-section="hero">
         <HeroVideoScroll
-          textAnimation="fade"
-          videoSrc="https://videos.pexels.com/video-files/32386521/13814789_1280_720_100fps.mp4"
+          textAnimation="slide-up"
+          videoSrc="video://modern glass architecture building aerial"
+          posterSrc="photo://modern glass architecture building aerial"
           tag="Cefabex Innovations"
           title="Engineering Ideas Into Real-World Impact."
           description="Cefabex Innovations is an innovation-driven company focused on practical solutions, applied engineering, and purposeful technology."
@@ -145,7 +146,7 @@ export default function HomePage() {
 
       <div id="about" data-webild-section="AboutTextFill" data-webild-section-id="AboutTextFill-1" data-section="about">
         <AboutTextFill
-          textAnimation="fade"
+          textAnimation="slide-up"
           tag="About Us"
           title="Practical engineering built for complex, real-world challenges."
           description="We bring together technical rigor, iterative prototyping, and thoughtful design to turn ambitious ideas into dependable systems."
@@ -173,7 +174,7 @@ export default function HomePage() {
 
       <div id="solutions" data-webild-section="FeaturesMediaColumns" data-webild-section-id="FeaturesMediaColumns-1" data-section="solutions">
         <FeaturesMediaColumns
-          textAnimation="fade"
+          textAnimation="slide-up"
           tag="Innovation & Solutions"
           title="Solutions Built to Perform"
           description="From early concept exploration to functional deployment, our engineering solutions address practical challenges with precision and clarity."
@@ -227,13 +228,13 @@ export default function HomePage() {
           </AppearOnScroll>
           <WordByWordReveal
             text="Where Our Engineering Applies"
-            variant="fade"
+            variant="slide-up"
             tag="h2"
             className="md:max-w-8/10 text-3xl md:text-5xl 2xl:text-6xl leading-[1.15] font-semibold text-center text-balance"
           />
           <WordByWordReveal
             text="Adaptable technical solutions shaped around real operational environments and industry requirements."
-            variant="fade"
+            variant="slide-up"
             tag="p"
             className="md:max-w-7/10 text-base md:text-lg 2xl:text-xl leading-snug text-center text-balance"
           />
@@ -269,15 +270,16 @@ export default function HomePage() {
             text: "Work With Us",
             href: "#contact"
           }}
-          textAnimation="fade"
+          textAnimation="slide-up"
         />
       </div>
 
       <div id="contact" data-webild-section="ContactParallaxCard" data-webild-section-id="ContactParallaxCard-1" data-section="contact">
         <ContactParallaxCard
           title="Business Collaboration Enquiry"
-          imageSrc="https://img.b2bpic.net/free-photo/detail-shot-skyscrapers_1359-546.jpg"
-          imageAlt="detail shot of skyscrapers"
+          videoSrc="video://modern corporate skyscrapers glass facade"
+          posterSrc="https://img.b2bpic.net/free-photo/detail-shot-skyscrapers_1359-546.jpg"
+          imageAlt="Modern corporate skyscrapers glass facade"
           inputs={[
             {
               name: "name",

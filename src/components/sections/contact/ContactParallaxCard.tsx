@@ -1,10 +1,11 @@
 import { useRef, useState } from "react";
-import { useScroll, useTransform, motion } from "motion/react";
+import { useScroll, useTransform, useReducedMotion, motion } from "motion/react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 import Media from "@/components/kit/Media";
-import LazyVideo from "@/components/kit/LazyVideo";
+import { localMediaSrc } from "@/components/kit/mediaSrc";
 import { useSiteForm } from "@/components/kit/submitForm";
+import "@/components/kit/videoPlayback";
 
 const cn = (...inputs: ClassValue[]) => twMerge(clsx(inputs));
 
@@ -16,6 +17,7 @@ type ContactParallaxCardProps = {
   footerText: string;
   footerLink?: { text: string; href: string; imageSrc?: string; imageAlt?: string };
   imageAlt?: string;
+  posterSrc?: string;
   onSubmit?: (data: Record<string, string>) => void;
   successText?: string;
   sendingText?: string;
@@ -27,6 +29,7 @@ const ContactParallaxCard = ({
   imageSrc,
   imageAlt = "",
   videoSrc,
+  posterSrc,
   inputs,
   textarea,
   buttonText,
@@ -38,6 +41,7 @@ const ContactParallaxCard = ({
   errorText = "Not sent, please try again",
 }: ContactParallaxCardProps) => {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
 
   const [formData, setFormData] = useState<Record<string, string>>(() => {
     const initial: Record<string, string> = {};
@@ -66,6 +70,7 @@ const ContactParallaxCard = ({
     offset: ["start end", "end start"],
   });
   const bgY = useTransform(scrollYProgress, [0, 1], ["-10%", "10%"]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.08, 1]);
 
   return (
     <section
@@ -73,11 +78,25 @@ const ContactParallaxCard = ({
       aria-label="Contact section"
       className="relative overflow-hidden h-[90svh] my-20"
     >
-      <motion.div className="absolute inset-0" style={{ y: bgY }}>
+      <motion.div
+        className="absolute inset-0 will-change-transform"
+        style={reduceMotion ? undefined : { y: bgY, scale: bgScale }}
+      >
         {videoSrc ? (
-          <LazyVideo src={videoSrc} className="absolute inset-0 w-full h-[120%] object-cover rounded-none" />
+          <video
+            data-webild-media=""
+            src={localMediaSrc(videoSrc)}
+            poster={localMediaSrc(posterSrc)}
+            aria-label={imageAlt || undefined}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="absolute inset-0 w-full h-[120%] -top-[10%] object-cover rounded-none"
+          />
         ) : (
-          <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="absolute inset-0 w-full h-[120%] object-cover rounded-none" />
+          <Media src={imageSrc} alt={imageAlt} loading="lazy" decoding="async" className="absolute inset-0 w-full h-[120%] -top-[10%] object-cover rounded-none" />
         )}
         <div className="absolute inset-0 bg-black/40" />
       </motion.div>
@@ -85,10 +104,10 @@ const ContactParallaxCard = ({
       <div className="relative z-10 flex items-center h-full px-8 md:px-12">
         <div className="mx-auto w-full max-w-6xl px-6">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={reduceMotion ? false : { opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={reduceMotion ? { duration: 0 } : { duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             className="w-full md:w-1/2 lg:w-5/12 rounded border border-white/10 bg-white/10 backdrop-blur-xl p-6 md:p-10"
           >
             <h2 className="mb-6 text-2xl md:text-3xl 2xl:text-4xl font-semibold text-white">
