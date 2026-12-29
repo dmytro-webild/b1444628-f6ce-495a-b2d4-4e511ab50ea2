@@ -20,15 +20,16 @@ import {
   Smartphone,
   type LucideIcon,
 } from "lucide-react";
+import PageHeroWebGL from "@/components/effects/PageHeroWebGL";
+import NextPagePortal from "@/components/effects/NextPagePortal";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
 import WordByWordReveal from "@/components/animation/WordByWordReveal";
 import TextColorFillOnScroll from "@/components/animation/TextColorFillOnScroll";
 import PointerTilt from "@/components/kit/PointerTilt";
 import { usePointer } from "@/components/kit/usePointer";
 import Media from "@/components/kit/Media";
+import ParticleBento from "@/components/showcase/ParticleBento";
 import StackingCardsIntro from "@/components/showcase/StackingCardsIntro";
-import ProjectsMarqueeList from "@/components/sections/projects/ProjectsMarqueeList";
-import ContactStrip from "@/components/sections/contact/ContactStrip";
 import { CEFABEX_INFO, CEFABEX_MEDIA } from "@/data/cefabex";
 
 type ServiceCategory = "All" | "Build" | "Reach" | "Grow";
@@ -129,6 +130,34 @@ const SERVICES: ServiceEntry[] = [
     imageBgClass: "bg-white",
     trimBottom: true,
     icon: FileText,
+  },
+];
+
+const EXPERTISE_BENTO = [
+  {
+    title: "Website & App Development",
+    shape: "screen" as const,
+    tags: ["Business", "Wedding", "Ecommerce", "Fashion"],
+  },
+  {
+    title: "IoT & AI Solutions",
+    shape: "code" as const,
+    tags: ["IoT Rover", "Smart Stick", "Automation"],
+  },
+  {
+    title: "Marketing & Branding",
+    shape: "pen" as const,
+    tags: ["Identity", "Promotion", "Design"],
+  },
+  {
+    title: "IEEE Project Support",
+    shape: "globe" as const,
+    tags: ["Guidance", "Prototypes", "Documentation"],
+  },
+  {
+    title: "ATS Resume Building",
+    shape: "chart" as const,
+    tags: ["ATS-Friendly", "Clean Layout", "Career Ready"],
   },
 ];
 
@@ -238,7 +267,7 @@ function ServiceCard({ item, index }: { item: ServiceEntry; index: number }) {
 
               <div className="mt-3 border-t border-foreground/10 pt-3">
                 <a
-                  href="/#contact"
+                  href="/contact"
                   className="inline-flex items-center gap-1.5 text-sm text-foreground transition-colors hover:text-accent"
                 >
                   <span>Enquire about this service</span>
@@ -258,18 +287,8 @@ function ServiceCard({ item, index }: { item: ServiceEntry; index: number }) {
 
 export default function OurServicesPage() {
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>("All");
-  const heroRef = useRef<HTMLDivElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
-
-  const { scrollYProgress: heroProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-  const heroBgScale = useTransform(heroProgress, [0, 1], [1, 1.1]);
-  const heroBgY = useTransform(heroProgress, [0, 1], ["0%", "14%"]);
-  const heroContentY = useTransform(heroProgress, [0, 1], [0, -48]);
-  const heroOpacity = useTransform(heroProgress, [0, 0.85], [1, 0.15]);
 
   const { scrollYProgress: ctaProgress } = useScroll({
     target: ctaRef,
@@ -288,129 +307,29 @@ export default function OurServicesPage() {
         id="services-hero"
         data-webild-section="ServicesHero"
         data-section="services-hero"
-        ref={heroRef}
-        className="relative overflow-hidden bg-foreground"
       >
-        <section
-          aria-label="Our services hero"
-          className="relative flex min-h-[82svh] w-full flex-col justify-between pt-32 md:pt-36 pb-12"
-        >
-          <motion.div
-            aria-hidden="true"
-            style={reduceMotion ? undefined : { scale: heroBgScale, y: heroBgY }}
-            className="absolute inset-0 will-change-transform"
-          >
-            <div className="relative h-full w-full bg-foreground">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -top-24 -right-24 size-[32rem] md:size-[44rem] rounded-full bg-accent/22 blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -bottom-24 -left-24 size-[24rem] md:size-[36rem] rounded-full bg-accent/14 blur-3xl"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 opacity-[0.07] bg-[radial-gradient(circle,var(--background)_1px,transparent_1.5px)] [background-size:26px_26px]"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute right-[4%] top-1/2 -translate-y-1/2 hidden lg:flex size-[24rem] items-center justify-center rounded-full border border-white/10 bg-white/[0.06] p-8"
-              >
-                <div className="flex h-full w-full items-center justify-center rounded-full bg-white/95 p-6 shadow-inner">
-                  <Media
-                    src={CEFABEX_MEDIA.logo.src}
-                    alt=""
-                    style={{ clipPath: "inset(0 0 4.5% 0)" }}
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-              </div>
-            </div>
-            <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/25" />
-          </motion.div>
-
-          <motion.div
-            style={reduceMotion ? undefined : { y: heroContentY, opacity: heroOpacity }}
-            className="relative z-10 mx-auto my-auto w-full max-w-6xl px-6 will-change-transform"
-          >
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-              className="flex max-w-3xl flex-col gap-3"
-            >
-              <div className="flex flex-wrap items-center gap-2.5 mb-1">
-                <div className="inline-flex items-center gap-2.5 w-fit rounded card px-3 py-1.5 text-sm text-foreground">
-                  <Media
-                    src={CEFABEX_MEDIA.logo.src}
-                    alt={CEFABEX_MEDIA.logo.alt}
-                    style={{ clipPath: "inset(0 0 4.5% 0)" }}
-                    className="h-5 w-7 object-contain shrink-0"
-                  />
-                  <span>Our Services</span>
-                </div>
-                <span className="rounded border border-white/25 bg-white/10 px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/90 backdrop-blur-sm">
-                  {CEFABEX_INFO.tagline}
-                </span>
-              </div>
-
-              <WordByWordReveal
-                text={CEFABEX_INFO.heroHeadline}
-                variant="slide-up"
-                tag="h1"
-                immediate
-                className="text-4xl sm:text-5xl md:text-6xl 2xl:text-7xl leading-[1.12] font-semibold text-white text-balance"
-              />
-
-              <WordByWordReveal
-                text="Website Development, App Development, IoT & AI Solutions, Marketing & Branding, IEEE Project Support, and ATS Resume Building from Kanyakumari."
-                variant="slide-up"
-                tag="p"
-                immediate
-                className="max-w-2xl text-base md:text-lg 2xl:text-xl leading-snug text-white/85 text-balance"
-              />
-
-              <div className="mt-3 flex flex-wrap gap-3">
-                <a
-                  href="#services-catalog"
-                  className="flex h-10 cursor-pointer items-center justify-center rounded-lg bg-background px-6 text-sm text-foreground transition-opacity hover:opacity-90"
-                >
-                  Explore All Services
-                </a>
-                <a
-                  href="/#contact"
-                  className="flex h-10 cursor-pointer items-center justify-center rounded-lg border border-white/25 bg-white/10 px-6 text-sm text-white backdrop-blur-sm transition-colors hover:bg-white/20"
-                >
-                  Start a Project
-                </a>
-              </div>
-            </motion.div>
-          </motion.div>
-
-          {!reduceMotion && (
-            <div
-              aria-hidden="true"
-              className="relative z-10 mx-auto mt-8 flex flex-col items-center gap-2 text-white/75 pointer-events-none"
-            >
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em]">Scroll</span>
-              <div className="relative h-8 w-px overflow-hidden bg-white/25">
-                <motion.span
-                  className="absolute inset-x-0 top-0 h-1/2 bg-accent"
-                  animate={{ y: ["-100%", "200%"] }}
-                  transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-                />
-              </div>
-            </div>
-          )}
-        </section>
+        <PageHeroWebGL
+          variant="ripples"
+          badge="Our Services"
+          title={CEFABEX_INFO.heroHeadline}
+          description="Website Development, App Development, IoT & AI Solutions, Marketing & Branding, IEEE Project Support, and ATS Resume Building from Kanyakumari."
+          metaChips={["Build", "Reach", "Grow"]}
+          primaryButton={{
+            text: "Explore All Services",
+            href: "#services-catalog",
+          }}
+          secondaryButton={{
+            text: "Start a Project",
+            href: "/contact",
+          }}
+        />
       </div>
 
       <div
         id="services-overview"
         data-webild-section="ServicesOverview"
         data-section="services-overview"
-        className="py-20"
+        className="py-16 md:py-20"
       >
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-10 px-6">
           <div className="flex flex-col items-center gap-3 text-center">
@@ -457,11 +376,26 @@ export default function OurServicesPage() {
         </div>
       </div>
 
+      {/* Three.js WebGL interactive particle bento */}
+      <div
+        id="expertise"
+        data-webild-section="ParticleBento"
+        data-webild-section-id="ParticleBento-1"
+        data-section="expertise"
+      >
+        <ParticleBento
+          label="Interactive Overview"
+          title="Every Discipline Under One Roof"
+          items={EXPERTISE_BENTO}
+          ariaLabel="Core service disciplines"
+        />
+      </div>
+
       <div
         id="services-catalog"
         data-webild-section="ServicesCatalog"
         data-section="services-catalog"
-        className="py-20"
+        className="py-16 md:py-20"
       >
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 md:gap-10 px-6">
           <div className="flex flex-col items-center gap-3 text-center">
@@ -532,18 +466,6 @@ export default function OurServicesPage() {
       </div>
 
       <div
-        id="services-projects"
-        data-webild-section="ServicesProjects"
-        data-section="services-projects"
-      >
-        <ProjectsMarqueeList
-          tag="Project Showcase"
-          title="Our Eight Projects"
-          description="Websites, digital solutions, and IoT hardware prototypes developed by Cefabex Innovations."
-        />
-      </div>
-
-      <div
         id="services-process"
         data-webild-section="StackingCardsIntro"
         data-section="services-process"
@@ -559,23 +481,15 @@ export default function OurServicesPage() {
       </div>
 
       <div
-        id="services-contact-strip"
-        data-webild-section="ContactStrip"
-        data-section="services-contact-strip"
-      >
-        <ContactStrip />
-      </div>
-
-      <div
         id="services-cta"
         data-webild-section="ServicesCta"
         data-section="services-cta"
         ref={ctaRef}
-        className="px-6 py-16 md:py-20"
+        className="px-6 py-14 md:py-16"
       >
         <motion.div
           style={reduceMotion ? undefined : { scale: ctaScale }}
-          className="relative mx-auto w-full max-w-6xl overflow-hidden rounded-[var(--radius)] bg-foreground px-6 py-12 sm:px-8 md:px-14 md:py-20 text-background will-change-transform"
+          className="relative mx-auto w-full max-w-6xl overflow-hidden rounded-[var(--radius)] bg-foreground px-6 py-12 sm:px-8 md:px-14 md:py-16 text-background will-change-transform"
         >
           <div
             aria-hidden="true"
@@ -643,7 +557,7 @@ export default function OurServicesPage() {
 
             <div className="flex flex-wrap gap-3 shrink-0">
               <a
-                href="/#contact"
+                href="/contact"
                 className="flex h-11 cursor-pointer items-center justify-center rounded-lg bg-background px-6 text-sm text-foreground transition-opacity hover:opacity-90"
               >
                 Send an Enquiry
@@ -658,6 +572,29 @@ export default function OurServicesPage() {
           </div>
         </motion.div>
       </div>
+
+      <NextPagePortal
+        items={[
+          {
+            index: "01",
+            label: "Projects",
+            description: "See our eight builds, prototypes, and digital concepts.",
+            href: "/projects",
+          },
+          {
+            index: "02",
+            label: "Galleries",
+            description: "Play with the interactive cursor photo trail and event snapshots.",
+            href: "/galleries",
+          },
+          {
+            index: "03",
+            label: "About",
+            description: "Learn more about our founder and collaborative team.",
+            href: "/about",
+          },
+        ]}
+      />
     </>
   );
 }

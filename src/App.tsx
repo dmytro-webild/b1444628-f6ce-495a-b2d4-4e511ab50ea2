@@ -4,6 +4,7 @@ import { ReactLenis } from 'lenis/react'
 import { routes } from './routes'
 import Layout from './components/Layout'
 import { reportRenderStatus } from './components/kit/renderStatus'
+import { WebGLPageTransitionProvider } from './components/effects/WebGLPageTransition'
 
 const pages = import.meta.glob('./pages/*.tsx')
 
@@ -188,16 +189,18 @@ function App() {
             </div>
           }
         >
-          <Routes>
-            <Route element={<Layout />}>
-              {routes.map((route) => {
-                const Page = getPageComponent(route.pageFile)
-                if (!Page) return null
-                return <Route key={route.path} path={route.path} element={<Page />} />
-              })}
-            </Route>
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
+          <WebGLPageTransitionProvider>
+            <Routes>
+              <Route element={<Layout />}>
+                {routes.map((route) => {
+                  const Page = getPageComponent(route.pageFile)
+                  if (!Page) return null
+                  return <Route key={route.path} path={route.path} element={<Page />} />
+                })}
+              </Route>
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </WebGLPageTransitionProvider>
         </Suspense>
       </RenderErrorBoundary>
     </ReactLenis>

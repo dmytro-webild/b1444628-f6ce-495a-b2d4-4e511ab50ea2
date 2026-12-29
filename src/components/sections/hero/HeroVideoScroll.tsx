@@ -1,10 +1,21 @@
-import { useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import ScrollPacedVideo from "@/components/animation/ScrollPacedVideo";
+"use client";
+
+import { useRef } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight } from "lucide-react";
 import WordByWordReveal from "@/components/animation/WordByWordReveal";
-import CursorPhotoTrail, { type CursorPhotoTrailItem } from "@/components/animation/CursorPhotoTrail";
+import ShaderCanvas from "@/components/effects/ShaderCanvas";
 import AvatarGroup from "@/components/display/AvatarGroup";
 import Media from "@/components/kit/Media";
+import { localMediaSrc } from "@/components/kit/mediaSrc";
+import "@/components/kit/videoPlayback";
+
+type HeroPortal = {
+  index: string;
+  label: string;
+  subtitle: string;
+  href: string;
+};
 
 type HeroVideoScrollProps = {
   videoSrc?: string;
@@ -20,10 +31,25 @@ type HeroVideoScrollProps = {
   avatarsSrc?: string[];
   avatarsLabel?: string;
   textAnimation: "slide-up" | "fade-blur" | "fade";
-  trailItems?: CursorPhotoTrailItem[];
-  walkthroughTitles?: string[];
-  scrollLength?: string;
+  portals?: HeroPortal[];
 };
+
+// Subtle golden light caustics overlaid softly over the auto-playing background video
+const HERO_OVERLAY_SHADER = `
+void main() {
+  vec2 uv = gl_FragCoord.xy / max(u_resolution, vec2(1.0));
+  float asp = u_resolution.x / max(u_resolution.y, 1.0);
+  vec2 p = (uv - 0.5) * vec2(asp, 1.0);
+  vec2 m = (u_mouse - 0.5) * vec2(asp, 1.0);
+  float t = u_time * 0.45;
+  float r = length(p - m * 0.65);
+  float ring = sin(r * 18.0 - t * 2.2) * exp(-r * 2.1);
+  float glow = exp(-r * 2.6) * 0.45;
+  float ribbon = exp(-pow((uv.y - (0.3 + 0.16 * sin(uv.x * 3.8 + t * 0.7))) * 4.0, 2.0)) * 0.22;
+  vec3 col = u_color2 * clamp(glow * 0.55 + max(ring, 0.0) * 0.22 + ribbon, 0.0, 0.42);
+  gl_FragColor = vec4(col, 1.0);
+}
+`;
 
 const HeroVideoScroll = ({
   videoSrc,
@@ -39,229 +65,218 @@ const HeroVideoScroll = ({
   avatarsSrc,
   avatarsLabel,
   textAnimation,
-  trailItems,
-  walkthroughTitles = [],
-  scrollLength = "300vh",
+  portals = [],
 }: HeroVideoScrollProps) => {
-  const wrapperRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
   const reduceMotion = useReducedMotion();
-  const [isReady, setIsReady] = useState(false);
-
-  const { scrollYProgress } = useScroll({
-    target: wrapperRef,
-    offset: ["start start", "end end"],
-  });
-
-  const hasWalkthroughTitles = !reduceMotion && walkthroughTitles.length > 0;
-  const contentY = useTransform(scrollYProgress, [0, 0.28], [0, -56]);
-  const contentOpacity = useTransform(
-    scrollYProgress,
-    hasWalkthroughTitles ? [0, 0.16, 0.26] : [0, 0.55, 0.78],
-    hasWalkthroughTitles ? [1, 0.85, 0] : [1, 0.85, 0.1]
-  );
-  const contentScale = useTransform(scrollYProgress, [0, 0.28], [1, 0.96]);
-  const contentPointerEvents = useTransform(scrollYProgress, (v) =>
-    hasWalkthroughTitles && v > 0.24 ? "none" : "auto"
-  );
-  const cueOpacity = useTransform(scrollYProgress, [0, 0.1], [1, 0]);
-  const emblemRotate = useTransform(scrollYProgress, [0, 1], [0, 12]);
 
   return (
-    <div ref={wrapperRef} className="mb-20">
-      <ScrollPacedVideo
-        videoSrc={videoSrc}
-        posterSrc={posterSrc}
-        titles={hasWalkthroughTitles ? walkthroughTitles : []}
-        titleRange={hasWalkthroughTitles ? [0.28, 1] : [0, 1]}
-        scrollLength={scrollLength}
-        stillOnReducedMotion
-        showProgressBar
-        ariaLabel="Hero section"
-        overlayClassName="bg-gradient-to-b from-black/75 via-black/50 to-black/75 lg:bg-gradient-to-r lg:from-black/75 lg:via-black/45 lg:to-black/30"
-        onReadyChange={setIsReady}
-        renderLoader={({ isLoaded, dismiss }) => (
-          <motion.div
-            key="hero-loader"
-            className="fixed inset-0 z-1001 flex flex-col items-center justify-center bg-foreground"
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
-          >
-            <motion.div
-              className="flex flex-col items-center gap-5"
-              initial={{ opacity: 1, y: 0 }}
-              animate={isLoaded ? { opacity: 0, y: -20 } : { opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              onAnimationComplete={() => {
-                if (isLoaded) dismiss();
-              }}
-            >
-              {logoSrc && (
-                <div className="flex h-16 w-20 items-center justify-center rounded-xl bg-white p-1.5 shadow-lg">
-                  <Media
-                    src={logoSrc}
-                    alt={logoAlt}
-                    style={{ clipPath: "inset(0 0 4.5% 0)" }}
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-              )}
-
-              <div className="relative">
-                <span className="text-base md:text-lg 2xl:text-xl font-medium tracking-tight text-background/20">
-                  {tag}
-                </span>
-                <motion.span
-                  className="absolute inset-0 text-base md:text-lg 2xl:text-xl font-medium tracking-tight text-background"
-                  initial={{ clipPath: "inset(0% 100% 0% 0%)" }}
-                  animate={{ clipPath: "inset(0% 0% 0% 0%)" }}
-                  transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
-                >
-                  {tag}
-                </motion.span>
-              </div>
-
-              <div className="w-48 h-0.5 bg-background/20 rounded-full overflow-hidden">
-                <motion.div
-                  className="h-full bg-accent rounded-full"
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: isLoaded ? 1 : 0.9 }}
-                  style={{ originX: 0 }}
-                  transition={{
-                    duration: isLoaded ? 0.3 : 1.2,
-                    ease: [0.76, 0, 0.24, 1],
-                  }}
-                />
-              </div>
-            </motion.div>
-          </motion.div>
+    <section
+      ref={sectionRef}
+      aria-label="Hero section"
+      className="relative flex min-h-svh w-full flex-col justify-between overflow-hidden bg-foreground"
+    >
+      {/* Standard auto-playing looping background video (no scroll scrubbing) */}
+      <div className="absolute inset-0 overflow-hidden">
+        {videoSrc ? (
+          <video
+            data-webild-media=""
+            src={localMediaSrc(videoSrc)}
+            poster={localMediaSrc(posterSrc)}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          posterSrc && (
+            <Media
+              src={posterSrc}
+              alt=""
+              className="h-full w-full object-cover"
+            />
+          )
         )}
-        backgroundLayer={
-          <>
-            {!videoSrc && logoSrc && (
-              <motion.div
-                aria-hidden="true"
-                style={reduceMotion ? undefined : { rotate: emblemRotate }}
-                className="pointer-events-none hidden lg:flex absolute lg:right-[3%] xl:right-[4%] top-1/2 -translate-y-1/2 lg:w-[24rem] xl:w-[30rem] 2xl:w-[34rem] aspect-square rounded-full bg-white/[0.06] border border-white/10 backdrop-blur-sm p-8 xl:p-12 items-center justify-center shadow-2xl"
-              >
-                <div className="w-full h-full rounded-full bg-white/95 p-5 xl:p-7 flex items-center justify-center shadow-inner">
-                  <Media
-                    src={logoSrc}
-                    alt=""
-                    style={{ clipPath: "inset(0 0 4.5% 0)" }}
-                    className="w-full h-full object-contain"
-                  />
-                </div>
-              </motion.div>
-            )}
 
-            {trailItems && trailItems.length > 0 && (
-              <CursorPhotoTrail
-                items={trailItems}
-                active={isReady}
-                listenOnParent
-                className="pointer-events-none absolute inset-0 z-10"
-              />
-            )}
-          </>
-        }
-      >
-        <div className="flex h-full w-full flex-col">
+        {/* Cinematic dark gradient scrim for crisp typography contrast */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/70 via-black/45 to-black/85 lg:bg-gradient-to-r lg:from-black/80 lg:via-black/50 lg:to-black/40"
+        />
+
+        {/* Subtle interactive WebGL glow layer following pointer */}
+        {!reduceMotion && (
+          <ShaderCanvas
+            fragmentShader={HERO_OVERLAY_SHADER}
+            colors={["--primary", "--background", "--accent", "--foreground"]}
+            speed={1}
+            className="mix-blend-screen opacity-55"
+          />
+        )}
+
+        {/* Subtle bottom vignette so the page portal dock reads cleanly */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/85 via-black/40 to-transparent"
+        />
+      </div>
+
+      {/* Animated geometric orbital emblem on desktop right side */}
+      {logoSrc && (
+        <motion.div
+          aria-hidden="true"
+          initial={reduceMotion ? false : { opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+          className="pointer-events-none absolute right-[5%] top-[44%] -translate-y-1/2 hidden xl:flex size-[18rem] 2xl:size-[21rem] items-center justify-center"
+        >
           <motion.div
-            className="flex flex-1 flex-col justify-center w-full max-w-6xl px-6 mx-auto pt-20 pb-3 sm:pt-24 sm:pb-6 md:pt-28 md:pb-8 will-change-transform"
-            style={
-              reduceMotion
-                ? undefined
-                : {
-                    y: contentY,
-                    opacity: contentOpacity,
-                    scale: contentScale,
-                    pointerEvents: contentPointerEvents,
-                  }
-            }
+            animate={reduceMotion ? undefined : { rotate: 360 }}
+            transition={{ duration: 42, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-0 rounded-full border border-dashed border-accent/40"
+          />
+          <motion.div
+            animate={reduceMotion ? undefined : { rotate: -360 }}
+            transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
+            className="absolute inset-6 rounded-full border border-white/15"
           >
-            <div className="flex flex-col gap-3 w-full md:w-8/10 lg:w-6/10 xl:w-55/100 [text-shadow:0_2px_20px_rgb(0_0_0/0.45)]">
-              <div className="flex flex-wrap items-center gap-2.5 mb-1 [text-shadow:none]">
-                <div className="inline-flex items-center gap-2.5 px-3 py-1.5 text-sm card rounded w-fit text-foreground">
-                  {logoSrc && (
-                    <Media
-                      src={logoSrc}
-                      alt={logoAlt}
-                      style={{ clipPath: "inset(0 0 4.5% 0)" }}
-                      className="h-5 w-7 object-contain shrink-0"
-                    />
-                  )}
-                  <span>{tag}</span>
-                </div>
-                {tagline && (
-                  <span className="rounded border border-white/25 bg-white/10 px-2.5 py-1.5 font-mono text-[11px] tracking-[0.14em] uppercase text-white/90 backdrop-blur-sm">
-                    {tagline}
-                  </span>
-                )}
-              </div>
+            <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 size-3 rounded-full bg-accent shadow-[0_0_18px_var(--accent)]" />
+          </motion.div>
+          <div className="relative flex size-[8.5rem] 2xl:size-[9.5rem] items-center justify-center rounded-full border border-white/25 bg-white/95 p-4 shadow-2xl">
+            <Media
+              src={logoSrc}
+              alt=""
+              style={{ clipPath: "inset(0 0 4.5% 0)" }}
+              className="h-full w-full object-contain"
+            />
+          </div>
+        </motion.div>
+      )}
 
-              <WordByWordReveal
-                text={title}
-                variant={textAnimation}
-                tag="h1"
-                className="text-4xl sm:text-5xl md:text-6xl 2xl:text-7xl leading-[1.12] font-semibold text-white text-balance"
-              />
-
-              <WordByWordReveal
-                text={description}
-                variant={textAnimation}
-                tag="p"
-                className="max-w-xl text-base md:text-lg 2xl:text-xl text-white/90 leading-snug text-balance"
-              />
-
-              <div className="flex flex-wrap gap-3 mt-2 md:mt-3 [text-shadow:none]">
-                <a
-                  href={primaryButton.href}
-                  className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-primary bg-primary text-primary-foreground border border-white/20"
-                >
-                  {primaryButton.text}
-                </a>
-                {secondaryButton && (
-                  <a
-                    href={secondaryButton.href}
-                    className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-secondary bg-secondary text-secondary-foreground"
-                  >
-                    {secondaryButton.text}
-                  </a>
-                )}
-              </div>
-
-              {avatarsSrc && avatarsSrc.length > 0 && (
-                <div className="mt-3 md:mt-4">
-                  <AvatarGroup
-                    avatarsSrc={avatarsSrc}
-                    size="lg"
-                    label={avatarsLabel}
-                    labelClassName="text-primary-foreground"
-                  />
-                </div>
+      {/* Main hero content */}
+      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 pt-28 pb-10 sm:pt-32">
+        <div className="flex w-full flex-col gap-4 md:w-8/10 lg:w-7/10 xl:w-62/100 [text-shadow:0_2px_20px_rgb(0_0_0/0.45)]">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-wrap items-center gap-2.5 [text-shadow:none]"
+          >
+            <div className="inline-flex items-center gap-2.5 px-3 py-1.5 text-sm card rounded w-fit text-foreground">
+              {logoSrc && (
+                <Media
+                  src={logoSrc}
+                  alt={logoAlt}
+                  style={{ clipPath: "inset(0 0 4.5% 0)" }}
+                  className="h-5 w-7 object-contain shrink-0"
+                />
               )}
+              <span>{tag}</span>
             </div>
+            {tagline && (
+              <span className="inline-flex items-center gap-2 rounded border border-white/25 bg-white/10 px-3 py-1.5 font-mono text-[11px] tracking-[0.14em] uppercase text-white/95 backdrop-blur-sm">
+                <span className="size-1.5 rounded-full bg-accent animate-pulse" />
+                <span>{tagline}</span>
+              </span>
+            )}
           </motion.div>
 
-          {!reduceMotion && (
-            <motion.div
-              aria-hidden="true"
-              style={{ opacity: cueOpacity }}
-              className="pointer-events-none shrink-0 mx-auto pt-2 pb-5 sm:pb-7 flex w-fit flex-col items-center gap-2 text-white/85"
+          <WordByWordReveal
+            text={title}
+            variant={textAnimation}
+            tag="h1"
+            immediate
+            className="text-4xl sm:text-5xl md:text-6xl 2xl:text-7xl leading-[1.08] font-semibold text-white text-balance"
+          />
+
+          <WordByWordReveal
+            text={description}
+            variant={textAnimation}
+            tag="p"
+            immediate
+            className="max-w-xl text-base md:text-lg 2xl:text-xl text-white/90 leading-snug text-balance"
+          />
+
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-wrap gap-3 pt-2 [text-shadow:none]"
+          >
+            <a
+              href={primaryButton.href}
+              className="group inline-flex items-center justify-center gap-2 h-11 px-6 text-sm rounded-lg cursor-pointer btn-primary bg-background text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
             >
-              <span className="font-mono text-[11px] uppercase tracking-[0.2em]">Scroll</span>
-              <div className="relative h-7 sm:h-8 w-px overflow-hidden bg-white/25">
-                <motion.span
-                  className="absolute inset-x-0 top-0 h-1/2 bg-accent"
-                  animate={{ y: ["-100%", "200%"] }}
-                  transition={{ duration: 1.6, repeat: Infinity, ease: "easeInOut" }}
-                />
-              </div>
-            </motion.div>
+              <span>{primaryButton.text}</span>
+              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={1.7} />
+            </a>
+            {secondaryButton && (
+              <a
+                href={secondaryButton.href}
+                className="inline-flex items-center justify-center h-11 px-6 text-sm rounded-lg cursor-pointer border border-white/25 bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+              >
+                {secondaryButton.text}
+              </a>
+            )}
+          </motion.div>
+
+          {avatarsSrc && avatarsSrc.length > 0 && (
+            <div className="mt-3">
+              <AvatarGroup
+                avatarsSrc={avatarsSrc}
+                size="lg"
+                label={avatarsLabel}
+                labelClassName="text-primary-foreground"
+              />
+            </div>
           )}
         </div>
-      </ScrollPacedVideo>
-    </div>
+      </div>
+
+      {/* Bottom quick-navigation portal dock to jump across split pages */}
+      {portals.length > 0 && (
+        <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-8">
+          <motion.div
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5"
+          >
+            {portals.map((portal, idx) => (
+              <motion.a
+                key={portal.href}
+                href={portal.href}
+                initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.55,
+                  delay: 0.42 + idx * 0.06,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                whileHover={reduceMotion ? undefined : { y: -4 }}
+                className="group relative flex flex-col justify-between gap-2.5 overflow-hidden rounded-[var(--radius)] border border-white/20 bg-black/45 p-3.5 text-white backdrop-blur-md transition-colors duration-300 hover:border-accent hover:bg-white/15"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[11px] text-accent">{portal.index}</span>
+                  <ArrowUpRight
+                    className="size-3.5 text-white/60 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+                    strokeWidth={1.7}
+                  />
+                </div>
+                <div className="flex flex-col">
+                  <span className="font-serif text-base sm:text-lg leading-tight text-white">
+                    {portal.label}
+                  </span>
+                  <span className="text-[11px] text-white/65 truncate">{portal.subtitle}</span>
+                </div>
+              </motion.a>
+            ))}
+          </motion.div>
+        </div>
+      )}
+    </section>
   );
 };
 

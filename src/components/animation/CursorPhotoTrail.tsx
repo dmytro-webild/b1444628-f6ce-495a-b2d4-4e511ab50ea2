@@ -26,6 +26,9 @@ interface CursorPhotoTrailProps {
   className?: string;
   active?: boolean;
   listenOnParent?: boolean;
+  playIntroOnMount?: boolean;
+  replayKey?: number;
+  allowClickBurst?: boolean;
 }
 
 const DEFAULT_ITEMS: CursorPhotoTrailItem[] = [
@@ -41,6 +44,9 @@ const CursorPhotoTrail = ({
   className = "",
   active = true,
   listenOnParent = false,
+  playIntroOnMount = false,
+  replayKey = 0,
+  allowClickBurst = true,
 }: CursorPhotoTrailProps) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const showRef = useRef<((x: number, y: number, fadeDelay: number) => void) | null>(null);
@@ -61,14 +67,25 @@ const CursorPhotoTrail = ({
     let index = 0;
     let fadeTimeout: ReturnType<typeof setTimeout>;
 
-    const hide = (img: HTMLElement, duration = 0.8) =>
-      gsap.to(img, { autoAlpha: 0, scale: 0.2, duration, ease: "expo.out" });
+    const hide = (img: HTMLElement, duration = 0.85) =>
+      gsap.to(img, { autoAlpha: 0, scale: 0.25, duration, ease: "expo.out" });
 
     const show = (x: number, y: number, fadeDelay: number) => {
       if (index >= images.length) hide(images[(index - images.length) % images.length]);
       const img = images[index % images.length];
-      gsap.set(img, { x: x - img.offsetWidth / 2, y: y - img.offsetHeight / 2, zIndex: index, force3D: true });
-      gsap.fromTo(img, { autoAlpha: 0, scale: 0.8 }, { autoAlpha: 1, scale: 1, duration: 0.2, overwrite: true });
+      const tilt = ((index % 5) - 2) * 3.5;
+      gsap.set(img, {
+        x: x - img.offsetWidth / 2,
+        y: y - img.offsetHeight / 2,
+        rotation: tilt,
+        zIndex: index,
+        force3D: true,
+      });
+      gsap.fromTo(
+        img,
+        { autoAlpha: 0, scale: 0.72 },
+        { autoAlpha: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)", overwrite: true }
+      );
       index++;
       clearTimeout(fadeTimeout);
       fadeTimeout = setTimeout(() => images.forEach((image) => hide(image)), fadeDelay);
@@ -90,7 +107,7 @@ const CursorPhotoTrail = ({
       let lastX = 0;
       let lastY = 0;
       let isActive = false;
-      const threshold = window.innerWidth / 15;
+      const threshold = Math.max(window.innerWidth / 18, 62);
 
       function onMove(e: MouseEvent) {
         if (!isActive) return;
@@ -101,15 +118,26 @@ const CursorPhotoTrail = ({
         if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
 
         if (Math.hypot(x - lastX, y - lastY) > threshold) {
-          show(x, y, 420);
+          show(x, y, 750);
           lastX = x;
           lastY = y;
         }
       }
 
+      function onClick(e: MouseEvent) {
+        if (!allowClickBurst || !isActive) return;
+        const el = e.target as HTMLElement | null;
+        if (el?.closest("a, button")) return;
+        const rect = wrapper!.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
+        show(x, y, 900);
+      }
+
       function onMouseLeave() {
         clearTimeout(fadeTimeout);
-        images.forEach((img) => hide(img, 0.5));
+        images.forEach((img) => hide(img, 0.55));
         lastX = 0;
         lastY = 0;
       }
@@ -118,6 +146,7 @@ const CursorPhotoTrail = ({
         if (isActive) return;
         isActive = true;
         target.addEventListener("mousemove", onMove);
+        target.addEventListener("click", onClick);
         target.addEventListener("mouseleave", onMouseLeave);
       }
 
@@ -125,6 +154,7 @@ const CursorPhotoTrail = ({
         if (!isActive) return;
         isActive = false;
         target.removeEventListener("mousemove", onMove);
+        target.removeEventListener("click", onClick);
         target.removeEventListener("mouseleave", onMouseLeave);
         reset();
       }
@@ -152,7 +182,7 @@ const CursorPhotoTrail = ({
 
     mm.add("(max-width: 768px)", () => {
       let lastScrollY = window.scrollY;
-      const threshold = 100;
+      const threshold = 90;
 
       function onScroll() {
         const rect = wrapper!.getBoundingClientRect();
@@ -162,15 +192,28 @@ const CursorPhotoTrail = ({
           const img = images[index % images.length];
           const x = Math.random() * (rect.width - img.offsetWidth) + img.offsetWidth / 2;
           const y = Math.random() * (rect.height - img.offsetHeight) + img.offsetHeight / 2;
-          show(x, y, 500);
+          show(x, y, 750);
           lastScrollY = window.scrollY;
         }
       }
 
+      function onPointerDown(e: PointerEvent) {
+        if (!allowClickBurst) return;
+        const el = e.target as HTMLElement | null;
+        if (el?.closest("a, button")) return;
+        const rect = wrapper!.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
+        show(x, y, 900);
+      }
+
       window.addEventListener("scroll", onScroll, { passive: true });
+      target.addEventListener("pointerdown", onPointerDown);
 
       return () => {
         window.removeEventListener("scroll", onScroll);
+        target.removeEventListener("pointerdown", onPointerDown);
         reset();
       };
     });
@@ -180,42 +223,68 @@ const CursorPhotoTrail = ({
       mm.revert();
       reset();
     };
-  }, [listenOnParent]);
+  }, [listenOnParent, allowClickBurst]);
 
+  // Intro wave animation on mount or whenever replayKey increments
   useEffect(() => {
     const wrapper = wrapperRef.current;
-    if (!wrapper || !active || hasPlayedIntroRef.current) return;
+    if (!wrapper || !active) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    let introTween: gsap.core.Tween | undefined;
+    const runWave = () => {
+      const { width, height } = wrapper.getBoundingClientRect();
+      if (width === 0 || height === 0) return undefined;
+      const isDesktop = width >= 768;
+      const startRatio = isDesktop ? 0.16 : 0.14;
+      const spanRatio = isDesktop ? 0.68 : 0.72;
+      const step = Math.max(width / 10, 72);
+      const path = { t: 0 };
+      let lastX = -Infinity;
 
+      return gsap.to(path, {
+        t: 1,
+        duration: 1.85,
+        ease: "power2.inOut",
+        onUpdate: () => {
+          const x = width * (startRatio + path.t * spanRatio);
+          const y = height * (0.5 + Math.sin(path.t * Math.PI * 2.2) * 0.18);
+          if (x - lastX < step) return;
+          lastX = x;
+          showRef.current?.(x, y, 950);
+        },
+      });
+    };
+
+    if (replayKey > 0) {
+      const tween = runWave();
+      return () => {
+        tween?.kill();
+      };
+    }
+
+    if (hasPlayedIntroRef.current) return;
+
+    if (playIntroOnMount) {
+      hasPlayedIntroRef.current = true;
+      let tween: gsap.core.Tween | undefined;
+      const timer = window.setTimeout(() => {
+        tween = runWave();
+      }, 380);
+      return () => {
+        window.clearTimeout(timer);
+        tween?.kill();
+      };
+    }
+
+    let introTween: gsap.core.Tween | undefined;
     const intro = ScrollTrigger.create({
       trigger: wrapper,
-      start: "top 25%",
+      start: "top 35%",
       once: true,
       onEnter: () => {
         if (hasPlayedIntroRef.current) return;
         hasPlayedIntroRef.current = true;
-        const { width, height } = wrapper.getBoundingClientRect();
-        if (width === 0 || height === 0) return;
-        const isDesktop = width >= 768;
-        const startRatio = isDesktop ? 0.34 : 0.14;
-        const spanRatio = isDesktop ? 0.56 : 0.72;
-        const step = Math.max(width / 12, 60);
-        const path = { t: 0 };
-        let lastX = -Infinity;
-        introTween = gsap.to(path, {
-          t: 1,
-          duration: 1.6,
-          ease: "power3.inOut",
-          onUpdate: () => {
-            const x = width * (startRatio + path.t * spanRatio);
-            const y = height * (0.52 + Math.sin(path.t * Math.PI * 2) * 0.16);
-            if (x - lastX < step) return;
-            lastX = x;
-            showRef.current?.(x, y, 420);
-          },
-        });
+        introTween = runWave();
       },
     });
 
@@ -223,10 +292,10 @@ const CursorPhotoTrail = ({
       intro.kill();
       introTween?.kill();
     };
-  }, [active]);
+  }, [active, playIntroOnMount, replayKey]);
 
   return (
-    <div ref={wrapperRef} className={cn("relative w-full h-full overflow-x-clip", className)}>
+    <div ref={wrapperRef} className={cn("relative w-full h-full overflow-hidden", className)}>
       {items.map((item) => {
         const key = item.videoSrc ?? item.imageSrc;
         return (
@@ -235,7 +304,7 @@ const CursorPhotoTrail = ({
             data-trail="item"
             aria-hidden="true"
             className={cn(
-              "invisible rounded-[var(--radius)] border border-white/25 shadow-[0_16px_40px_-12px_rgb(0_0_0/0.45)] w-[clamp(9.5rem,16vw,15.5rem)] aspect-[4/3] absolute top-0 left-0 overflow-hidden pointer-events-none will-change-transform",
+              "invisible rounded-[var(--radius)] border border-white/30 shadow-[0_24px_60px_-14px_rgb(0_0_0/0.55)] w-[clamp(10rem,18vw,17.5rem)] aspect-[4/3] absolute top-0 left-0 overflow-hidden pointer-events-none will-change-transform",
               item.bgClass ?? "bg-secondary/20"
             )}
           >
@@ -248,7 +317,7 @@ const CursorPhotoTrail = ({
                 style={item.trimBottom ? { clipPath: "inset(0 0 4.5% 0)" } : undefined}
                 className={cn(
                   "w-full h-full",
-                  item.fit === "contain" ? "object-contain p-1.5" : "object-cover",
+                  item.fit === "contain" ? "object-contain p-2" : "object-cover",
                   item.positionClass
                 )}
               />
