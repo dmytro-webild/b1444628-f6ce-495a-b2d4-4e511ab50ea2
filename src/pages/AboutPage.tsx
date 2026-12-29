@@ -1,6 +1,5 @@
 import { Instagram, Phone } from "lucide-react";
 import PageHeroWebGL from "@/components/effects/PageHeroWebGL";
-import NextPagePortal from "@/components/effects/NextPagePortal";
 import AboutTextFill from "@/components/sections/about/AboutTextFill";
 import TeamDisciplinesSection from "@/components/sections/team/TeamDisciplinesSection";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
@@ -188,29 +187,6 @@ export default function AboutPage() {
           textAnimation="slide-up"
         />
       </div>
-
-      <NextPagePortal
-        items={[
-          {
-            index: "01",
-            label: "Our Services",
-            description: "Six core services spanning websites, apps, IoT & AI, branding, IEEE support, and resumes.",
-            href: "/services",
-          },
-          {
-            index: "02",
-            label: "Projects",
-            description: "Explore all eight builds, prototypes, and digital concepts.",
-            href: "/projects",
-          },
-          {
-            index: "03",
-            label: "Galleries",
-            description: "Interactive cursor photo trail and real event milestones.",
-            href: "/galleries",
-          },
-        ]}
-      />
     </>
   );
 }

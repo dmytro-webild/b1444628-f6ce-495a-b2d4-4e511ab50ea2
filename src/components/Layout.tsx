@@ -14,8 +14,6 @@ export default function Layout() {
     restDelta: 0.001,
   });
 
-  const isHome = pathname === "/";
-
   return (
     <div className="relative isolate min-h-svh flex flex-col bg-background text-foreground">
       <motion.div
@@ -54,9 +52,8 @@ export default function Layout() {
         </motion.div>
       </main>
 
-      {!isHome && (
-        <footer data-webild-section="Footer">
-          <FooterBasic
+      <footer data-webild-section="Footer">
+        <FooterBasic
             brand={{
               name: CEFABEX_INFO.name,
               tagline: CEFABEX_INFO.tagline,
@@ -110,8 +107,7 @@ export default function Layout() {
             leftText={`© 2026 ${CEFABEX_INFO.name}. All rights reserved.`}
             rightText={`${CEFABEX_INFO.tagline} · ${CEFABEX_INFO.location}`}
           />
-        </footer>
-      )}
+      </footer>
     </div>
   );
 }

@@ -1,56 +1,59 @@
 import { useState, useRef } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import PageHeroWebGL from "@/components/effects/PageHeroWebGL";
-import NextPagePortal from "@/components/effects/NextPagePortal";
-import StackingCards3D from "@/components/showcase/StackingCards3D";
+import LiquidGlassCarousel from "@/components/library/osmo/sliders/LiquidGlassCarousel";
 import ExpandingQuoteCards from "@/components/showcase/ExpandingQuoteCards";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
 import WordByWordReveal from "@/components/animation/WordByWordReveal";
 import PointerTilt from "@/components/kit/PointerTilt";
 import { usePointer } from "@/components/kit/usePointer";
-import { CEFABEX_MEDIA, CEFABEX_PROJECTS, type CefabexProject } from "@/data/cefabex";
+import {
+  CEFABEX_ACHIEVEMENTS,
+  CEFABEX_INFO,
+  CEFABEX_MEDIA,
+  CEFABEX_PROJECTS,
+  type CefabexProject,
+} from "@/data/cefabex";
 
 const FILTER_OPTIONS = ["All", "Web Development", "Digital & Smart", "IoT & Hardware"] as const;
 type ProjectFilter = (typeof FILTER_OPTIONS)[number];
 
-const FEATURED_STACK_ITEMS = [
+const PORTFOLIO_CAROUSEL_ITEMS = [
   {
-    title: "IoT Rover & Smart Stick",
-    description:
-      "Hands-on IoT hardware prototypes built to demonstrate connected sensing, control, and assistive everyday functionality.",
-    imageSrc: CEFABEX_MEDIA.rover.src,
-    imageAlt: CEFABEX_MEDIA.rover.alt,
-    tone: "card" as const,
+    image: CEFABEX_MEDIA.rover.src,
+    alt: CEFABEX_MEDIA.rover.alt,
+    title: CEFABEX_ACHIEVEMENTS[1].title,
+    subtitle: CEFABEX_ACHIEVEMENTS[1].subtitle,
+    href: "/galleries#achievements",
   },
   {
-    title: "Ideation Camp Recognition",
-    description:
-      "Selected among 498 teams from 15,000+ ideas across Tamil Nadu and showcased at Rohini College of Engineering and Technology, Kanyakumari.",
-    imageSrc: CEFABEX_MEDIA.ideation.src,
-    imageAlt: CEFABEX_MEDIA.ideation.alt,
-    tone: "secondary" as const,
-    imageClassName: "object-contain p-3",
-    mediaBgClass: "bg-white",
+    image: CEFABEX_MEDIA.ideation.src,
+    alt: CEFABEX_MEDIA.ideation.alt,
+    title: CEFABEX_ACHIEVEMENTS[0].title,
+    subtitle: CEFABEX_ACHIEVEMENTS[0].badge,
+    href: "/galleries#achievements",
   },
   {
-    title: "Web & Digital Builds",
-    description:
-      "Wedding Website, Ecommerce Website, Fashion Website, LYCA, Queue-Free, and Registered Trees—built cleanly for real users.",
-    imageSrc: CEFABEX_MEDIA.logo.src,
-    imageAlt: CEFABEX_MEDIA.logo.alt,
-    tone: "deep" as const,
-    imageClassName: "object-contain p-6 md:p-10",
-    mediaBgClass: "bg-white",
+    image: CEFABEX_MEDIA.team.src,
+    alt: CEFABEX_MEDIA.team.alt,
+    title: CEFABEX_ACHIEVEMENTS[2].title,
+    subtitle: CEFABEX_ACHIEVEMENTS[2].subtitle,
+    href: "/about#team",
+  },
+  {
+    image: CEFABEX_MEDIA.founder.src,
+    alt: CEFABEX_MEDIA.founder.alt,
+    title: CEFABEX_INFO.founderName,
+    subtitle: `${CEFABEX_INFO.founderRole} · ${CEFABEX_INFO.name}`,
+    href: "/about#founder",
+  },
+  {
+    image: CEFABEX_MEDIA.logo.src,
+    alt: CEFABEX_MEDIA.logo.alt,
+    title: CEFABEX_INFO.name,
+    subtitle: CEFABEX_INFO.tagline,
+    href: "/galleries#achievements",
     trimBottom: true,
-  },
-  {
-    title: "Collaborative Team Execution",
-    description:
-      "Every build, campaign, and academic project is delivered through close teamwork from Kanyakumari.",
-    imageSrc: CEFABEX_MEDIA.team.src,
-    imageAlt: CEFABEX_MEDIA.team.alt,
-    tone: "muted" as const,
-    imageClassName: "object-cover object-top",
   },
 ];
 
@@ -255,20 +258,41 @@ export default function ProjectsPage() {
 
       <div
         id="projects"
-        data-webild-section="StackingCards3D"
-        data-webild-section-id="StackingCards3D-1"
+        data-webild-section="LiquidGlassCarousel"
+        data-webild-section-id="LiquidGlassCarousel-1"
         data-section="projects"
+        className="pt-16 md:pt-20 pb-8 border-y border-foreground/10 bg-background"
       >
-        <StackingCards3D
-          tag="Featured Highlights"
-          title="Selected Work & Recognition"
-          primaryButton={{
-            text: "View Galleries",
-            href: "/galleries",
-          }}
-          layout="split"
-          ariaLabel="Featured projects"
-          items={FEATURED_STACK_ITEMS}
+        <div className="mx-auto mb-4 flex w-full max-w-6xl flex-col gap-5 px-6 md:flex-row md:items-end md:justify-between md:gap-12">
+          <div className="flex flex-col gap-3">
+            <AppearOnScroll variant="fade">
+              <div className="px-3 py-1 mb-1 text-sm card rounded w-fit">
+                <p>Featured Highlights</p>
+              </div>
+            </AppearOnScroll>
+            <WordByWordReveal
+              text="Selected Work & Recognition"
+              variant="slide-up"
+              tag="h2"
+              className="max-w-[14em] text-balance text-3xl md:text-5xl 2xl:text-6xl leading-[1.15] font-semibold [overflow-wrap:anywhere]"
+            />
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/55">
+              Drag or use arrows to browse
+            </span>
+            <a
+              href="/galleries"
+              className="flex items-center justify-center h-10 px-6 text-sm rounded-lg cursor-pointer btn-primary bg-primary text-primary-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+            >
+              View Galleries
+            </a>
+          </div>
+        </div>
+
+        <LiquidGlassCarousel
+          items={PORTFOLIO_CAROUSEL_ITEMS}
+          wheel="horizontal"
         />
       </div>
 
@@ -294,29 +318,6 @@ export default function ProjectsPage() {
         </div>
         <ExpandingQuoteCards items={FOCUS_ITEMS} initialIndex={0} ariaLabel="Who we support" />
       </div>
-
-      <NextPagePortal
-        items={[
-          {
-            index: "01",
-            label: "Galleries",
-            description: "Move across our interactive cursor photo trail and explore real moments.",
-            href: "/galleries",
-          },
-          {
-            index: "02",
-            label: "Our Services",
-            description: "Browse websites, apps, IoT & AI, branding, IEEE support, and resumes.",
-            href: "/services",
-          },
-          {
-            index: "03",
-            label: "Contact",
-            description: "Reach out to start your next website, prototype, or academic project.",
-            href: "/contact",
-          },
-        ]}
-      />
     </>
   );
 }
