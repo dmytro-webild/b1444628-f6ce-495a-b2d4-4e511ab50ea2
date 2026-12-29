@@ -1,5 +1,4 @@
 import PageHeroWebGL from "@/components/effects/PageHeroWebGL";
-import NextPagePortal from "@/components/effects/NextPagePortal";
 import ContactParallaxCard from "@/components/sections/contact/ContactParallaxCard";
 import ContactStrip from "@/components/sections/contact/ContactStrip";
 import { CEFABEX_INFO, CEFABEX_MEDIA } from "@/data/cefabex";
@@ -99,29 +98,6 @@ export default function ContactPage() {
           }}
         />
       </div>
-
-      <NextPagePortal
-        items={[
-          {
-            index: "01",
-            label: "Home",
-            description: "Return to the main landing experience.",
-            href: "/",
-          },
-          {
-            index: "02",
-            label: "Our Services",
-            description: "Review all six core services and our four-step flow.",
-            href: "/services",
-          },
-          {
-            index: "03",
-            label: "Galleries",
-            description: "Play with the interactive cursor photo trail and milestones.",
-            href: "/galleries",
-          },
-        ]}
-      />
     </>
   );
 }

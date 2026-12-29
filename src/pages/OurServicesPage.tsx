@@ -21,7 +21,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import PageHeroWebGL from "@/components/effects/PageHeroWebGL";
-import NextPagePortal from "@/components/effects/NextPagePortal";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
 import WordByWordReveal from "@/components/animation/WordByWordReveal";
 import TextColorFillOnScroll from "@/components/animation/TextColorFillOnScroll";
@@ -572,29 +571,6 @@ export default function OurServicesPage() {
           </div>
         </motion.div>
       </div>
-
-      <NextPagePortal
-        items={[
-          {
-            index: "01",
-            label: "Projects",
-            description: "See our eight builds, prototypes, and digital concepts.",
-            href: "/projects",
-          },
-          {
-            index: "02",
-            label: "Galleries",
-            description: "Play with the interactive cursor photo trail and event snapshots.",
-            href: "/galleries",
-          },
-          {
-            index: "03",
-            label: "About",
-            description: "Learn more about our founder and collaborative team.",
-            href: "/about",
-          },
-        ]}
-      />
     </>
   );
 }

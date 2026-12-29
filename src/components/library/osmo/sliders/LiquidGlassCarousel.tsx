@@ -15,6 +15,7 @@ interface LiquidGlassItem {
   subtitle?: string;
   alt?: string;
   href?: string;
+  trimBottom?: boolean;
 }
 
 interface LiquidGlassCarouselProps {
@@ -193,7 +194,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
     if (!wrapper || !mount || !items.length) return;
 
     const sideRoom = 0.25;
-    const panelHeight = 0.35;
+    const panelHeight = 0.42;
     const panelGap = 40;
     const lensWidth = 1;
     const lensHeight = 0.6;
@@ -247,15 +248,18 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       };
       measurePanel();
 
-      const fitToPanel = (image: HTMLImageElement) => {
+      const fitToPanel = (image: HTMLImageElement, trimBottom?: boolean) => {
         const cap = Math.round(panelH * Math.min(window.devicePixelRatio || 1, 2) * textureDetail);
         const height = image.naturalHeight || image.height;
         const width = image.naturalWidth || image.width;
-        if (!height || height <= cap) return image;
+        if (!height) return image;
+        const srcH = trimBottom ? Math.max(1, Math.round(height * 0.955)) : height;
+        if (!trimBottom && height <= cap) return image;
+        const scale = srcH > cap ? cap / srcH : 1;
         const scaled = document.createElement("canvas");
-        scaled.width = Math.max(1, Math.round(width * (cap / height)));
-        scaled.height = cap;
-        scaled.getContext("2d")?.drawImage(image, 0, 0, scaled.width, scaled.height);
+        scaled.width = Math.max(1, Math.round(width * scale));
+        scaled.height = Math.max(1, Math.round(srcH * scale));
+        scaled.getContext("2d")?.drawImage(image, 0, 0, width, srcH, 0, 0, scaled.width, scaled.height);
         return scaled;
       };
 
@@ -313,9 +317,10 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
           }
           const img = tex.image as HTMLImageElement;
           if (!img.naturalWidth || !img.naturalHeight) return;
-          sources[i].aspect = img.naturalWidth / img.naturalHeight;
+          const effH = item.trimBottom ? img.naturalHeight * 0.955 : img.naturalHeight;
+          sources[i].aspect = img.naturalWidth / effH;
           measurePanel();
-          tex.image = fitToPanel(img) as HTMLImageElement;
+          tex.image = fitToPanel(img, item.trimBottom) as HTMLImageElement;
           tex.minFilter = THREE.LinearMipmapLinearFilter;
           tex.magFilter = THREE.LinearFilter;
           tex.generateMipmaps = true;
@@ -359,7 +364,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       widenCamera();
       const lensScene = new THREE.Scene();
       const lensCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
-      const ringColor = lensColor ?? getComputedStyle(wrapper).getPropertyValue("--color-primary").trim();
+      const ringColor = lensColor ?? getComputedStyle(wrapper).getPropertyValue("--accent").trim();
       const lensUniforms = {
         uTex: { value: rt.texture },
         uInner: { value: bufferW() / wideW() },
@@ -385,7 +390,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
         uRimTangential: { value: 0.3 },
         uRimFreq1: { value: 2 },
         uRimFreq2: { value: 1 },
-        uBlueColor: { value: toColor(ringColor || "#009dff", "#009dff") },
+        uBlueColor: { value: toColor(ringColor || "#c9a96e", "#c9a96e") },
         uRimLine: { value: 1 },
         uRimLinePos: { value: 0.488 },
         uRimLineWidth: { value: 0.003 },
@@ -708,7 +713,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
   return (
     <section
       ref={wrapperRef}
-      className={cn("relative mx-[calc(50%-50vw+var(--sbw,0px)/2)] flex min-h-svh w-[calc(100vw-var(--sbw,0px))] max-w-none items-center justify-center overflow-clip bg-background text-foreground", className)}
+      className={cn("relative mx-[calc(50%-50vw+var(--sbw,0px)/2)] flex min-h-[76svh] md:min-h-[82svh] w-[calc(100vw-var(--sbw,0px))] max-w-none items-center justify-center overflow-clip bg-background text-foreground", className)}
     >
       <canvas
         ref={canvasRef}
@@ -717,23 +722,30 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       />
       <div
         className={cn(
-          "absolute inset-0 flex snap-x snap-mandatory items-center justify-start gap-4 overflow-x-auto px-8",
+          "absolute inset-0 flex snap-x snap-mandatory items-center justify-start gap-5 overflow-x-auto px-8",
           canvasOn && "sr-only",
         )}
       >
         {items.map((item, i) => {
           const body = (
-            <>
-              <img src={item.image} alt={item.alt ?? item.title} crossOrigin="anonymous" draggable={false} className="block h-[35svh] w-auto object-cover" />
-              <div className="mt-3">
-                <p className="text-base leading-tight">{item.title}</p>
-                {item.subtitle && <p className="text-base leading-tight opacity-60">{item.subtitle}</p>}
+            <div className="overflow-hidden rounded-[var(--radius)] border border-foreground/10 bg-card p-3 shadow-[0_1px_3px_0_rgb(0_0_0/0.04)]">
+              <img
+                src={item.image}
+                alt={item.alt ?? item.title}
+                crossOrigin="anonymous"
+                draggable={false}
+                style={item.trimBottom ? { clipPath: "inset(0 0 4.5% 0)" } : undefined}
+                className="block h-[38svh] w-auto rounded object-cover"
+              />
+              <div className="mt-3 px-1">
+                <p className="font-serif text-lg leading-tight text-foreground">{item.title}</p>
+                {item.subtitle && <p className="mt-0.5 font-mono text-[11px] uppercase tracking-[0.08em] text-foreground/60">{item.subtitle}</p>}
               </div>
-            </>
+            </div>
           );
           return item.href ? (
             <a
-              key={i}
+              key={item.title}
               href={item.href}
               ref={(node) => {
                 itemRefs.current[i] = node;
@@ -744,7 +756,7 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
             </a>
           ) : (
             <div
-              key={i}
+              key={item.title}
               ref={(node) => {
                 itemRefs.current[i] = node;
               }}
@@ -757,21 +769,21 @@ const LiquidGlassCarousel = ({ items = defaultItems, wheel = "horizontal", lensC
       </div>
       {canvasOn && current && (
         <>
-          <div ref={captionRef} aria-live="polite" className="pointer-events-none absolute left-1/2 top-[15%] -translate-x-1/2 px-4 text-center">
-            <p className="text-base leading-tight">{current.title}</p>
-            {current.subtitle && <p className="text-base leading-tight opacity-60">{current.subtitle}</p>}
+          <div ref={captionRef} aria-live="polite" className="pointer-events-none absolute left-1/2 top-[8%] w-full max-w-2xl -translate-x-1/2 px-6 text-center">
+            <p className="font-serif text-2xl sm:text-3xl leading-tight text-foreground">{current.title}</p>
+            {current.subtitle && <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/60">{current.subtitle}</p>}
           </div>
-          <div className="absolute bottom-[12%] left-1/2 flex -translate-x-1/2 items-center gap-[0.75em]">
+          <div className="absolute bottom-[7%] left-1/2 flex -translate-x-1/2 items-center gap-3">
             <button type="button" aria-label="Previous slide" onClick={() => goRef.current(-1)} className="group/ctrl -scale-x-100 cursor-pointer rounded-full">
-              <div className="relative flex h-[3em] w-[3em] flex-none items-center justify-center rounded-full bg-muted text-foreground transition-transform duration-300 ease-[ease] group-hover/ctrl:-translate-y-[0.25em]">
+              <div className="relative flex h-12 w-12 flex-none items-center justify-center rounded-full border border-foreground/15 bg-card text-foreground shadow-[0_1px_3px_0_rgb(0_0_0/0.04)] transition-all duration-300 ease-out group-hover/ctrl:-translate-y-1 group-hover/ctrl:border-accent group-hover/ctrl:bg-accent group-hover/ctrl:text-accent-foreground">
                 <svg viewBox="0 0 18 18" fill="none" aria-hidden className="w-[40%]">
                   <path d="M2 9h13M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </div>
             </button>
-            <p className="min-w-[4em] text-center text-base tabular-nums">{`${String(active + 1).padStart(2, "0")}/${String(items.length).padStart(2, "0")}`}</p>
+            <p className="min-w-[4.5em] text-center font-mono text-xs tracking-[0.14em] tabular-nums text-foreground/75">{`${String(active + 1).padStart(2, "0")} / ${String(items.length).padStart(2, "0")}`}</p>
             <button type="button" aria-label="Next slide" onClick={() => goRef.current(1)} className="group/ctrl cursor-pointer rounded-full">
-              <div className="relative flex h-[3em] w-[3em] flex-none items-center justify-center rounded-full bg-foreground text-background transition-transform duration-300 ease-[ease] group-hover/ctrl:-translate-y-[0.25em]">
+              <div className="relative flex h-12 w-12 flex-none items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_1px_3px_0_rgb(0_0_0/0.04)] transition-all duration-300 ease-out group-hover/ctrl:-translate-y-1 group-hover/ctrl:bg-accent group-hover/ctrl:text-accent-foreground">
                 <svg viewBox="0 0 18 18" fill="none" aria-hidden className="w-[40%]">
                   <path d="M2 9h13M10 4l5 5-5 5" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>

@@ -3,7 +3,6 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronLeft, ChevronRight, Sparkles, X, ZoomIn } from "lucide-react";
 import CursorPhotoTrail, { type CursorPhotoTrailItem } from "@/components/animation/CursorPhotoTrail";
 import ShaderCanvas from "@/components/effects/ShaderCanvas";
-import NextPagePortal from "@/components/effects/NextPagePortal";
 import AppearOnScroll from "@/components/animation/AppearOnScroll";
 import WordByWordReveal from "@/components/animation/WordByWordReveal";
 import PointerTilt from "@/components/kit/PointerTilt";
@@ -281,78 +280,48 @@ export default function GalleriesPage() {
 
   return (
     <>
-      {/* Dedicated interactive Cursor Photo Trail Stage with live WebGL ripple background */}
+      <h1 className="sr-only">Galleries</h1>
+
+      {/* Isolated, centered interactive Cursor Photo Trail stage with zero overlapping text */}
       <div
         id="galleries-trail"
         data-webild-section="GalleriesTrailStage"
         data-section="galleries-trail"
+        className="w-full px-6 pt-28 md:pt-32 pb-10"
       >
-        <section
-          aria-label="Interactive cursor photo trail gallery"
-          className="relative flex min-h-[86svh] w-full flex-col justify-between overflow-hidden bg-foreground pt-32 pb-10 cursor-crosshair select-none"
-        >
-          <ShaderCanvas
-            fragmentShader={GALLERY_WEBGL_SHADER}
-            colors={["--primary", "--background", "--accent", "--foreground"]}
-            speed={1}
-          />
-
-          {/* Subtle architectural frame lines */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.06] bg-[radial-gradient(circle,var(--background)_1px,transparent_1.5px)] [background-size:28px_28px]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/65 to-transparent"
-          />
-
-          {/* Moved Cursor Photo Trail */}
-          <CursorPhotoTrail
-            items={TRAIL_ITEMS}
-            active
-            listenOnParent
-            playIntroOnMount
-            replayKey={replayKey}
-            allowClickBurst
-            className="pointer-events-none absolute inset-0 z-10"
-          />
-
-          {/* Foreground heading over the interactive stage */}
-          <div className="relative z-20 mx-auto my-auto flex w-full max-w-4xl flex-col items-center gap-4 px-6 text-center pointer-events-none">
-            <motion.div
-              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/40 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-accent backdrop-blur-md"
-            >
-              <Sparkles className="size-3.5" strokeWidth={1.7} />
-              <span>Interactive Galleries</span>
-            </motion.div>
-
-            <WordByWordReveal
-              text="Moments in Motion"
-              variant="slide-up"
-              tag="h1"
-              immediate
-              className="text-4xl sm:text-6xl md:text-7xl leading-[1.05] font-semibold text-white text-balance [text-shadow:0_8px_36px_rgb(0_0_0/0.55)]"
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-4">
+          <section
+            aria-label="Interactive cursor photo trail gallery"
+            className="relative h-[58svh] sm:h-[64svh] min-h-[380px] max-h-[640px] w-full overflow-hidden rounded-[var(--radius)] border border-foreground/15 bg-foreground shadow-[0_18px_48px_-24px_rgb(0_0_0/0.4)] cursor-crosshair select-none"
+          >
+            <ShaderCanvas
+              fragmentShader={GALLERY_WEBGL_SHADER}
+              colors={["--primary", "--background", "--accent", "--foreground"]}
+              speed={1}
             />
 
-            <motion.p
-              initial={reduceMotion ? false : { opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="max-w-xl text-base md:text-lg leading-snug text-white/80 text-balance [text-shadow:0_4px_18px_rgb(0_0_0/0.5)]"
-            >
-              Move your cursor or tap anywhere across this canvas to reveal snapshots from our
-              events, hardware prototypes, and team in Kanyakumari.
-            </motion.p>
-          </div>
+            {/* Subtle architectural dot grid */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-[0.06] bg-[radial-gradient(circle,var(--background)_1px,transparent_1.5px)] [background-size:28px_28px]"
+            />
 
-          {/* Interactive bottom controls */}
-          <div className="relative z-20 mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3 px-6">
-            <span className="rounded-full border border-white/20 bg-black/45 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/80 backdrop-blur-md">
-              Move · Click · Tap to reveal
+            {/* Centered Cursor Photo Trail — strictly clipped inside stage with no overlay elements */}
+            <CursorPhotoTrail
+              items={TRAIL_ITEMS}
+              active
+              listenOnParent
+              playIntroOnMount
+              replayKey={replayKey}
+              allowClickBurst
+              className="pointer-events-none absolute inset-0 z-10"
+            />
+          </section>
+
+          {/* Controls placed cleanly below the canvas so nothing overlaps the photo trail */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <span className="rounded-full border border-foreground/12 bg-card px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-foreground/70">
+              Move · Click · Tap inside the frame
             </span>
             <div className="flex flex-wrap items-center gap-2.5">
               <button
@@ -365,13 +334,13 @@ export default function GalleriesPage() {
               </button>
               <a
                 href="#achievements"
-                className="inline-flex h-10 cursor-pointer items-center rounded-full border border-white/25 bg-black/45 px-5 text-xs sm:text-sm text-white backdrop-blur-md transition-colors hover:bg-white/20"
+                className="inline-flex h-10 cursor-pointer items-center rounded-full border border-foreground/15 bg-card px-5 text-xs sm:text-sm text-foreground transition-colors hover:border-accent"
               >
                 Browse Photos
               </a>
             </div>
           </div>
-        </section>
+        </div>
       </div>
 
       {/* Achievements & Full Photo Collection */}
@@ -529,29 +498,6 @@ export default function GalleriesPage() {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <NextPagePortal
-        items={[
-          {
-            index: "01",
-            label: "Projects",
-            description: "Explore all eight builds, prototypes, and digital concepts.",
-            href: "/projects",
-          },
-          {
-            index: "02",
-            label: "About",
-            description: "Meet the founder and the team behind Cefabex Innovations.",
-            href: "/about",
-          },
-          {
-            index: "03",
-            label: "Contact",
-            description: "Start a conversation about your next idea.",
-            href: "/contact",
-          },
-        ]}
-      />
     </>
   );
 }
